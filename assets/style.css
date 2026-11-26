@@ -269,7 +269,7 @@ summary:focus-visible {
   flex-shrink: 0;
 }
 
-.brand-logo { border-radius: var(--radius-sm); }
+.brand-logo { object-fit: contain; flex-shrink: 0; }
 
 .site-nav {
   display: flex;
