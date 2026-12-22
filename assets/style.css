@@ -1,40 +1,18 @@
-/* Palette, metrics and backdrop mirror the desktop app (CalliforniaDesktop —
-   resources/qml/Theme.qml and components/ScreenBackdrop.qml): IBM Plex, warm
-   neutrals, a blue accent, tight 6-12px radii. Both app themes are here too,
-   and which one a visitor gets is the operating system's answer and nothing
-   else: dark is the default, and the light block below takes over when the
-   system asks for light. There is no switch, so there is no stored choice, no
-   attribute on <html>, and no script deciding any of it before first paint.
-
-   The *_rgb tokens exist because the two accent washes and the dot grain need
-   the same colour at a dozen different alphas; rgba(var(--x-rgb), a) does that
-   without a token per step. */
+/* System theme follows the desktop Night and Paper palettes. */
 :root {
-  --canvas: #1C1B19;
-  --surface: #2A2825;
-  --elevated: #32302C;
-  --border: #3A3834;
-  --text: #F5F4F1;
-  --muted: #A8A49C;
-  --accent: #2778F6;
-  /* One accent used to do four jobs: fills, borders, the focus ring, and text.
-     The first three are non-text and clear their 3:1 bar comfortably; the two
-     that carry text did not clear 4.5:1 in either theme, so they get their own
-     values. Hue and saturation are the brand's in all of them and only
-     lightness moves, by the smallest step that clears the bar.
-
-     --accent-text  #5d9af8  6.10:1 on the canvas, 4.57:1 under the backdrop's
-                             brightest point, where the old #2778F6 gave 3.14.
-     --accent-btn   #166df5  white on it is 4.63:1; the old fill gave 4.11.
-     --accent-btn-hover      hover darkens now. brightness(1.16) lightened the
-                             fill under a white label and took it to 3.36:1,
-                             i.e. hover was worse than rest. */
-  --accent-text: #5d9af8;
-  --accent-btn: #166df5;
-  --accent-btn-hover: #095ee1;
-  --accent-rgb: 39, 120, 246;
-  --accent-soft: rgba(39, 120, 246, 0.2);
-  --muted-rgb: 168, 164, 156;
+  --canvas: #111A2D;
+  --surface: #172238;
+  --elevated: #1F2C47;
+  --border: #2A3A5A;
+  --text: #EEF2FA;
+  --muted: #98A6C3;
+  --accent: #C34F16;
+  --accent-text: #FFAA73;
+  --accent-btn: #C34F16;
+  --accent-btn-hover: #AD3F0D;
+  --accent-rgb: 195, 79, 22;
+  --accent-soft: rgba(195, 79, 22, 0.2);
+  --muted-rgb: 152, 166, 195;
   /* Presence, straight from Theme.qml. Green is online, violet is in a call,
      and offline is simply the muted colour, as the app draws it. */
   --online: #3FB27F;
@@ -45,15 +23,15 @@
      the track holds its thumb one pixel tighter there and drops the ring
      around it, which in light would only read as a second border. */
   --seg-inset: 3px;
-  --seg-thumb-radius: 6px;
+  --seg-thumb-radius: 999px;
   --seg-thumb-border: var(--border);
-  --header-bg: rgba(28, 27, 25, 0.72);
+  --header-bg: rgba(17, 26, 45, 0.72);
   /* Peak opacity of ScreenBackdrop's two washes, and of its grain. */
   --glow: 0.38;
   --glow-2: 0.2;
   --grain: 0.13;
-  --shadow-btn: rgba(39, 120, 246, 0.3);
-  --shadow-btn-hover: rgba(39, 120, 246, 0.4);
+  --shadow-btn: rgba(195, 79, 22, 0.3);
+  --shadow-btn-hover: rgba(195, 79, 22, 0.4);
   --shadow-panel: 0 18px 44px -28px rgba(0, 0, 0, 0.9);
   --art-shadow: rgba(0, 0, 0, 0.6);
   --radius-sm: 6px;
@@ -81,12 +59,12 @@
     /* 5.79:1 on the flat canvas and 4.70:1 under the backdrop's brightest
        point, where #6B6860 gave 4.11 and missed the bar. */
     --muted: #625F58;
-    --accent: #1577E8;
-    --accent-text: #105bb2;
-    --accent-btn: #1472df;
-    --accent-btn-hover: #1265c5;
-    --accent-rgb: 21, 119, 232;
-    --accent-soft: rgba(21, 119, 232, 0.12);
+    --accent: #B4430C;
+    --accent-text: #9E3C10;
+    --accent-btn: #B4430C;
+    --accent-btn-hover: #9F3508;
+    --accent-rgb: 180, 67, 12;
+    --accent-soft: rgba(180, 67, 12, 0.12);
     /* Follows --muted above, or the dot grain would be drawn in the grey that
        token used to hold. */
     --muted-rgb: 98, 95, 88;
@@ -95,7 +73,7 @@
     --avatar: #DDD9D2;
     --control-hover: rgba(26, 25, 23, 0.06);
     --seg-inset: 2px;
-    --seg-thumb-radius: 5px;
+    --seg-thumb-radius: 999px;
     --seg-thumb-border: transparent;
     --header-bg: rgba(245, 244, 241, 0.78);
     /* Light needs more alpha than the ratio between the two canvases suggests:
@@ -104,8 +82,8 @@
     --glow: 0.26;
     --glow-2: 0.12;
     --grain: 0.14;
-    --shadow-btn: rgba(21, 119, 232, 0.25);
-    --shadow-btn-hover: rgba(21, 119, 232, 0.35);
+    --shadow-btn: rgba(180, 67, 12, 0.25);
+    --shadow-btn-hover: rgba(180, 67, 12, 0.35);
     --shadow-panel: 0 18px 44px -30px rgba(26, 25, 23, 0.5);
     --art-shadow: rgba(26, 25, 23, 0.3);
   }
@@ -313,7 +291,7 @@ summary:focus-visible {
   display: none;
   padding: var(--seg-inset);
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border-radius: 999px;
   background: var(--surface);
   transition: background 0.25s ease, border-color 0.25s ease;
 }
@@ -375,68 +353,180 @@ summary:focus-visible {
 
 main { position: relative; z-index: 1; flex: 1; }
 
-/* ---------- Hero ----------
-   HomeScreen.qml, corner bleed: the copy sits at the window's own left inset
-   rather than in the centred column the rest of the page uses, and the art is
-   anchored to the bottom-right corner and cropped by it. Nothing else on the
-   first screen, the way nothing else is on the app's. */
-
-.hero {
-  position: relative;
-  /* Not `overflow: hidden`. The crop the corner bleed needs belongs to the art
-     alone (see .hero-art below); putting it on the section would take the
-     download menu with it. */
-  /* Tall enough to be a screen, capped so a large monitor gets the same
-     composition rather than the same composition adrift in empty canvas. */
-  min-height: min(78vh, 680px);
-  display: flex;
-  align-items: center;
-  padding: 72px 0 56px;
-}
-
-.hero-copy {
+/* Product introduction */
+.intro {
   position: relative;
   z-index: 1;
-  /* 760, up from 680. The lane between the page's left inset and the art is
-     about 780px on everything from 1240px up (the art caps at 480 and sits
-     20px inside the same inset), so 760 is the width that lane will actually
-     give back, and the headline below is sized against it. */
-  width: min(760px, 100%);
-  /* The app's `inset`, a percentage of the window rather than a constant: on a
-     wide screen the copy comes in off the edge instead of just growing. The
-     second term is the content column's own left edge, and the larger wins:
-     inside a window the app's rule is the whole story, but on a page that
-     scrolls, a headline sitting 50px left of every section under it reads as a
-     mistake rather than as a wider hero. */
-  margin-left: var(--edge);
-  margin-right: 24px;
+  text-align: center;
+  padding: clamp(48px, 5vw, 84px) var(--pad) 0;
+}
+.intro h1 {
+  margin: 0;
+  font-size: clamp(52px, 8vw, 112px);
+  line-height: 1;
+  letter-spacing: -.06em;
+}
+.intro > p {
+  margin: 20px auto 28px;
+  max-width: 720px;
+  text-wrap: balance;
+  font-size: clamp(18px, 2vw, 25px);
+  line-height: 1.4;
+  letter-spacing: -.025em;
+}
+.intro .cta-mobile { align-items: center; }
+.stage {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(32px, 4vw, 60px) var(--pad) 0;
+}
+.ribbon {
+  position: absolute;
+  z-index: -1;
+  inset: -20% 0 auto;
+  width: 100%;
+  height: 116%;
 }
 
-.hero h1 {
-  /* The slogan is two lines now, not three, and the longest of them is the
-     Russian "Общайтесь, играйте, работайте." at 30 characters. The old rule
-     had to fit "Безупречный вид. Бескомпромиссная безопасность." — two
-     sentences on one line — and paid 42px for it. One sentence per line is a
-     much cheaper thing to ask, and the change buys the difference back as
-     size.
-
-     50 and not more because at 50 that Russian line measures 735px against
-     the 760px column, and the next step up crosses it. English is far shorter
-     at both lines and has room to spare, so one size serves both. Measured off
-     the rendered spans, never off a canvas: they are inline-block, each rounds
-     up to a whole pixel, and neither shapes across the break between them. */
-  font-size: clamp(1.75rem, 4vw, 3.125rem);
-  font-weight: 700;
-  /* The app derives tracking from the size (-0.036em) rather than fixing it,
-     so a headline keeps its shape as it scales. */
-  letter-spacing: -0.036em;
-  line-height: 1.08;
-  margin: 0 0 20px;
+/* Desktop chat in the Night and Paper palettes from Theme.qml. */
+.preview {
+  --list: #0e1627;
+  --incoming: #243458;
+  --outgoing: linear-gradient(#984529, #813824);
+  --wall: linear-gradient(140deg, #20385e, #28211f);
+  --pattern: url(doodles-dark.svg);
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  width: min(100%, 980px);
+  margin: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 25px 65px -24px #170e1e66, 0 4px 14px #170e1e14;
+  font-size: 15px;
 }
-
-/* The second line is the one carrying the claim, and it is a box so that the
-   break lands before it rather than inside it. */
-.hero h1 span { display: inline-block; }
+@media (prefers-color-scheme: light) {
+  .preview {
+    --list: #f5f4f1;
+    --incoming: white;
+    --outgoing: linear-gradient(#ffecd6, #fadac3);
+    --wall: linear-gradient(135deg, #dce8fc, #fcf0e5);
+    --pattern: url(doodles-light.svg);
+  }
+}
+.preview svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.inbox { padding: 20px 10px; background: var(--list); border-right: 1px solid var(--border); }
+.inbox strong { font-size: 22px; margin-left: 12px; }
+.search, .contact, .chat-head, .compose, .voice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.search {
+  background: var(--surface);
+  border-radius: 24px;
+  margin: 16px 6px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.search svg { width: 16px; height: 16px; }
+.contact, .chat-head { padding: 14px 12px; font-weight: 600; }
+.search + .contact { background: var(--accent-soft); border-radius: 14px; }
+.preview i {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 50%;
+  font: inherit;
+  color: white;
+  background: #b35335;
+}
+.contact:nth-child(4) i { background: #576caa; }
+.contact:nth-child(5) i { background: #357568; }
+.contact:nth-child(6) i { background: #95609e; }
+.contact:nth-child(7) i { background: #a74e68; }
+.preview small, .preview time {
+  display: block;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.preview time { font-size: 11px; margin-left: auto; align-self: flex-start; }
+.chat-head, .compose { padding: 14px 24px; gap: 16px; }
+.chat-head small { color: var(--online); }
+.chat-head div, .compose span { margin-right: auto; }
+.thread { display: flex; flex-direction: column; }
+.messages {
+  background: var(--wall);
+  position: relative;
+  isolation: isolate;
+  padding: 24px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+}
+.messages::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--pattern);
+  opacity: .085;
+}
+.messages > div {
+  padding: 11px 15px;
+  background: var(--incoming);
+  border-radius: 18px 18px 18px 5px;
+  max-width: 88%;
+  box-shadow: 0 1px 3px #14223f14;
+}
+.messages .own {
+  align-self: flex-end;
+  background: var(--outgoing);
+  border-radius: 18px 18px 5px;
+}
+.messages time { display: inline-block; margin-left: 12px; color: inherit; opacity: .72; }
+.messages .picture { padding: 5px 16px; }
+.picture img { display: block; object-fit: contain; }
+.voice svg:first-child { width: 32px; height: 32px; background: var(--accent); color: white; border-radius: 50%; }
+.voice svg + svg { width: 110px; height: 30px; color: var(--accent-text); stroke-width: 2.5; }
+.voice time { margin: auto; }
+.compose { color: var(--muted); padding-block: 20px; }
+@media (prefers-reduced-motion: no-preference) {
+  .messages > div { animation: receive .4s ease backwards; }
+  .messages > :nth-child(2) { animation-delay: .35s; }
+  .messages > :nth-child(3) { animation-delay: .7s; }
+  .messages > :nth-child(4) { animation-delay: 1.05s; }
+  .messages > :nth-child(5) { animation-delay: 1.4s; }
+  @keyframes receive { from { opacity: 0; transform: translateY(10px); } }
+}
+@media (max-width: 940px) {
+  .contact time { display: none; }
+}
+@media (max-width: 720px) {
+  .preview { grid-template-columns: 100%; font-size: 14px; }
+  .inbox { display: none; }
+  .messages, .chat-head, .compose { padding: 14px; }
+  .messages > div { max-width: 95%; padding: 9px 12px; }
+  .picture img { width: 100px; height: 100px; }
+  .ribbon { inset-block-start: -4%; height: 94%; }
+}
 
 .hero-sub {
   font-size: 1.125rem;
@@ -452,97 +542,10 @@ main { position: relative; z-index: 1; flex: 1; }
   text-wrap: pretty;
 }
 
-/* ---------- Hero facts ----------
-   The hero's minimum height is a screen, and until now its content stopped
-   about two thirds of the way down it. This row is what fills the rest, and
-   what goes in it is constrained: a fact the reader can check on this page or
-   in the installer, never a second adjective. The dot is the presence dot from
-   PeopleScreen, at the size a list marker wants. */
-.hero-facts {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 26px;
-  margin: 28px 0 0;
-  padding: 0;
-  font-size: 0.875rem;
-  color: var(--muted);
-}
-
-.hero-facts li {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.hero-facts li::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
-  flex: none;
-}
-
-/* The character, in the corner it sits in inside the app. Two caps and
-   whichever binds first wins, which is the rule HeroArt.qml uses so one line
-   can fit a wide piece and an upright one. No wash of its own here, the
-   backdrop's corner glow is already behind it, and no contact shadow, since
-   the piece stands on the section's own bottom edge. */
-/* Spans the hero and clips what leaves it, so the piece is cropped by the
-   section's corner while the section itself stays free to let a menu hang
-   past its bottom edge. */
-.hero-art {
-  --art-w: clamp(240px, 34%, 480px);
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.hero-art img {
-  position: absolute;
-  right: calc(var(--edge) - 20px);
-  bottom: 28px;
-  display: block;
-  width: var(--art-w);
-  height: auto;
-  /* The pieces are modelled with a flat base, which inside the app is hidden
-     by the window edge cutting them off. In a column there is no such edge, so
-     the piece needs a shadow or it reads as floating. This is the app's own
-     treatment (MultiEffect over HomeScreen's art), and being a filter it
-     follows the silhouette and needs no positioning of its own, which a
-     separate ellipse did need, twice over, and still sat on top of the feet. */
-  filter: drop-shadow(0 16px 20px var(--art-shadow));
-}
-
-
-/* A short window governs the piece by its height instead, so a laptop screen
-   does not end up with a dog and no room for the headline. */
 @media (max-height: 780px) {
-  .hero-art { --art-w: clamp(210px, 28%, 380px); }
-  /* The trio scales off --dog's own vw term, so it needs no rule here. */
   .thanks { --dog: clamp(96px, 22vw, 210px); }
 }
 
-.download-block {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 22px;
-}
-
-/* Keep the download controls and their metadata together. */
-.cta-desktop {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
-}
-
-/* Primary button, mirrors the app's PrimaryButton: accent, 8px radius, and
-   brightness on hover. No coloured glow under it — the app draws a flat
-   rectangle, and a halo is what makes a download button read as a toy. */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -555,105 +558,15 @@ main { position: relative; z-index: 1; flex: 1; }
   font-weight: 600;
   font-size: 1rem;
   padding: 14px 26px;
-  border-radius: var(--radius-md);
+  border-radius: 999px;
   cursor: pointer;
   transition: background 0.15s ease;
 }
-/* Darkens rather than lightens. The app's brightness(1.16) is right for its
-   own buttons and wrong here: under a white label it drops the contrast to
-   3.36:1, making the hovered state less readable than the resting one. */
 .btn-primary:hover { background: var(--accent-btn-hover); }
 
-.download-meta {
-  margin: 0;
-  font-family: var(--mono);
-  font-size: 13px;
-  color: var(--muted);
-  min-height: 18px;
-}
-
-/* A download that is not available yet says so, rather than being a live
-   button that silently declines. */
-.btn-primary[aria-disabled="true"] {
-  opacity: 0.5;
-  box-shadow: none;
-  cursor: not-allowed;
-}
-.btn-primary[aria-disabled="true"]:hover { filter: none; }
-a.menu-row[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
-a.menu-row[aria-disabled="true"]:hover { background: transparent; }
-
-/* ---------- Download, one split button ----------
-   The detected platform is the button, the rest sit behind the caret. A
-   <details>, so it opens without JavaScript and every row inside stays a real
-   link. */
-
-.split {
-  position: relative;
-  display: inline-flex;
-  align-items: stretch;
-  border-radius: var(--radius-md);
-}
-
-.split .btn-primary {
-  border-radius: var(--radius-md) 0 0 var(--radius-md);
-}
-
-.split-menu { display: flex; }
-
-.split-caret {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  background: var(--accent-btn);
-  color: #fff;
-  cursor: pointer;
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  /* A hairline of white rather than a gap: the two halves are one control, and
-     a gap between them makes the caret read as a separate small button. */
-  border-left: 1px solid rgba(255, 255, 255, 0.28);
-  list-style: none;
-  transition: background 0.15s ease;
-}
-.split-caret::-webkit-details-marker { display: none; }
-/* Whichever half is hovered, the whole control lights, because a click on
-   either half acts on the same thing. */
-.split:hover .split-caret,
-.split:hover .btn-primary { background: var(--accent-btn-hover); }
-.split-caret svg { transition: transform 0.2s ease; }
-.split-menu[open] .split-caret svg { transform: rotate(180deg); }
-
-.dl-menu {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  z-index: 5;
-  width: min(340px, calc(100vw - 48px));
-  padding: 6px;
-  background: var(--elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-panel);
-}
-
-.menu-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 10px;
-  border-radius: var(--radius-sm);
-  font-size: 14px;
-  color: var(--text);
-  text-decoration: none;
-}
-a.menu-row:hover { background: var(--control-hover); }
-.menu-row .grow { flex: 1; min-width: 0; }
-.menu-row .sub { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
-.menu-row .size { font-family: var(--mono); font-size: 12px; color: var(--muted); flex-shrink: 0; }
-.menu-row--on { background: var(--accent-soft); }
-.menu-row--off { color: var(--muted); }
-.menu-sep { height: 1px; background: var(--border); margin: 6px 4px; }
+.packages { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); font-size: 14px; line-height: 2; }
+.packages a { color: var(--accent-text); white-space: nowrap; }
+.packages .menu-row--on { display: none; }
 
 /* ---------- Download page ---------- */
 .download-page { display: flex; align-items: center; }
@@ -673,8 +586,6 @@ a.menu-row:hover { background: var(--control-hover); }
   letter-spacing: -0.04em;
   font-weight: 700;
 }
-.dl-copy h1 span { color: var(--muted); font-weight: 500; font-size: 0.85em; }
-.dl-copy .download-block { margin-bottom: 0; gap: 16px; }
 .dl-copy .btn-primary { min-height: 54px; padding: 16px 28px; justify-content: center; }
 .dl-art { position: relative; min-width: 0; display: grid; place-items: center; }
 .dl-mascot {
@@ -691,22 +602,13 @@ a.menu-row:hover { background: var(--control-hover); }
   .download-layout { padding-top: 40px; padding-bottom: 40px; }
   .dl-hero { grid-template-columns: 1fr; gap: 36px; }
   .dl-copy h1 { font-size: clamp(36px, 8vw, 46px); margin-bottom: 28px; }
-  .dl-copy .download-meta { font-size: 11px; }
   .dl-copy .btn-primary { padding-inline: 20px; font-size: 14px; }
   .dl-mascot { width: 240px; }
 }
 
-/* Linux is real and downloadable, just newer than the Windows build. macOS
-   needs no badge of its own: its row says "Soon" where the others say a size,
-   which is the same column answering the same question. */
-.beta-badge {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  background: var(--accent-soft);
-  color: var(--accent-text);
-  padding: 2px 6px;
-  border-radius: var(--radius-sm);
+@media (max-width: 720px) and (pointer: coarse) {
+  .intro .cta-desktop { display: none; }
+  .intro .cta-mobile { display: flex; }
 }
 
 /* Mobile fallback — no installer to offer, so hide the download UI
@@ -716,9 +618,6 @@ a.menu-row:hover { background: var(--control-hover); }
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
-  /* The facts list sits directly above this on a phone, where the button it
-     normally follows is gone, and without a rule here the badge touches the
-     last fact. */
   margin-top: 26px;
 }
 
@@ -729,7 +628,7 @@ a.menu-row:hover { background: var(--control-hover); }
   font-weight: 600;
   color: var(--text);
   padding: 8px 16px;
-  border-radius: var(--radius-md);
+  border-radius: 999px;
   border: 1px solid var(--accent);
   background: var(--accent-soft);
 }
@@ -740,136 +639,6 @@ a.menu-row:hover { background: var(--control-hover); }
   color: var(--muted);
   max-width: 360px;
   line-height: 1.55;
-}
-
-/* ---------- Wave band ----------
-   A hundred bars between the hero and the features. Two animations per bar,
-   both declared once and separated only by the delay each bar computes from
-   its own --i, so a hundred elements cost two keyframe rules.
-
-   `wave-rise` runs on a NEGATIVE stagger, which starts every bar at a
-   different point of the same cycle: the row reads as one wave moving through
-   it rather than as a hundred bars each doing their own thing.
-
-   `wave-lit` runs on a POSITIVE one, so the bright point begins at the left
-   and crosses. The glow is box-shadow in currentColor, so it follows the
-   colour up and back down without a rule of its own, which is also why a lit
-   bar glows and a resting one does not. */
-.waveband {
-  /* The top gap is the larger one on purpose: the hero's own bottom padding
-     stops well above the character, so a small gap here put the band under the
-     dog's feet rather than under the hero. */
-  padding: clamp(64px, 7vw, 104px) 0 clamp(34px, 3.5vw, 52px);
-  overflow: hidden;
-}
-
-.wave {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(3px, 0.5vw, 7px);
-  height: 96px;
-}
-
-.wave span {
-  /* Full height in the middle of the band, tapered at both ends by the rules
-     below. The animation owns `transform`, so the taper cannot be a second
-     scale; it is the height of the box the scale works inside. */
-  --h: 100%;
-  display: block;
-  width: 4px;
-  height: var(--h);
-  flex: none;
-  border-radius: 999px;
-  background: currentColor;
-  color: rgba(var(--muted-rgb), 0.32);
-  box-shadow: 0 0 11px 0 currentColor;
-  /* Scaled from the middle, so the bar grows up and down at once and the band
-     stays symmetrical about its centre line. */
-  transform: scaleY(0.14);
-  animation:
-    wave-rise 2.6s ease-in-out infinite alternate,
-    wave-lit 5.5s linear infinite;
-  animation-delay:
-    calc(var(--i) * -0.056s),
-    calc(var(--i) * 0.028s);
-}
-
-@keyframes wave-rise {
-  from { transform: scaleY(0.1); }
-  to   { transform: scaleY(1); }
-}
-
-/* --- The taper ---
-   The band used to stop at full height, which read as a strip cut out of
-   something longer rather than as a sound with a beginning and an end. The
-   sixteen bars at each end step down to almost nothing, so the tallest bar can
-   never be an edge one. Paired selectors because the profile is symmetrical:
-   the nth from the left and the nth from the right get the same height. */
-.wave span:nth-child(1),  .wave span:nth-child(100) { --h: 10%; }
-.wave span:nth-child(2),  .wave span:nth-child(99)  { --h: 15%; }
-.wave span:nth-child(3),  .wave span:nth-child(98)  { --h: 20%; }
-.wave span:nth-child(4),  .wave span:nth-child(97)  { --h: 26%; }
-.wave span:nth-child(5),  .wave span:nth-child(96)  { --h: 32%; }
-.wave span:nth-child(6),  .wave span:nth-child(95)  { --h: 39%; }
-.wave span:nth-child(7),  .wave span:nth-child(94)  { --h: 46%; }
-.wave span:nth-child(8),  .wave span:nth-child(93)  { --h: 53%; }
-.wave span:nth-child(9),  .wave span:nth-child(92)  { --h: 60%; }
-.wave span:nth-child(10), .wave span:nth-child(91)  { --h: 67%; }
-.wave span:nth-child(11), .wave span:nth-child(90)  { --h: 74%; }
-.wave span:nth-child(12), .wave span:nth-child(89)  { --h: 80%; }
-.wave span:nth-child(13), .wave span:nth-child(88)  { --h: 86%; }
-.wave span:nth-child(14), .wave span:nth-child(87)  { --h: 91%; }
-.wave span:nth-child(15), .wave span:nth-child(86)  { --h: 95%; }
-.wave span:nth-child(16), .wave span:nth-child(85)  { --h: 98%; }
-
-/* The bright stretch sits at the START of the cycle, not near its end. With it
-   at 88% the first bar did not turn blue until 4.8s after the band appeared,
-   so the wave arrived grey and stayed grey through the moment anyone was
-   looking at it. At 0% the leading bar is accent the instant its animation is
-   released, and the delay below walks that across the band.
-
-   Roughly 14% of a 5.5s cycle is lit, which at 28ms of stagger per bar is a
-   moving group of about twenty five: a highlight crossing the band rather than
-   the whole row changing colour together. */
-@keyframes wave-lit {
-  0%              { color: var(--accent); }
-  6%              { color: rgba(var(--accent-rgb), 0.62); }
-  14%, 92%        { color: rgba(var(--muted-rgb), 0.32); }
-  /* Comes back up just before the loop point so the join is a fade rather
-     than a jump from grey straight to full accent. */
-  100%            { color: rgba(var(--accent-rgb), 0.55); }
-}
-
-/* --- The band lighting up ---
-   The wave is not there when the page opens. Each bar has no height and its
-   two animations are paused, and both are released on a stagger once the band
-   is scrolled into view, so the row lights left to right rather than being
-   found already running.
-
-   The stagger is on transition-delay rather than animation-delay because the
-   animations already own their delays: touching those would move the wave out
-   of phase with itself. */
-.js .wave[data-reveal] {
-  opacity: 1;
-  transform: none;
-  transition: none;
-}
-
-.js .wave[data-reveal] span {
-  height: 0;
-  opacity: 0;
-  animation-play-state: paused;
-  transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
-  /* 100 bars at 11ms is a 1.1s sweep: fast enough to read as one gesture,
-     slow enough to see it cross. */
-  transition-delay: calc(var(--i) * 0.011s);
-}
-
-.js .wave[data-reveal].revealed span {
-  height: var(--h);
-  opacity: 1;
-  animation-play-state: running;
 }
 
 /* ---------- Burger ----------
@@ -893,7 +662,7 @@ a.menu-row:hover { background: var(--control-hover); }
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: var(--radius-md);
+  border-radius: 999px;
   color: var(--muted);
   transition: background 0.15s ease, color 0.15s ease;
 }
@@ -945,7 +714,7 @@ a.menu-row:hover { background: var(--control-hover); }
 }
 
 .section-title {
-  font-size: clamp(26px, 3.4vw, 34px);
+  font-size: clamp(32px, 4vw, 52px);
   font-weight: 700;
   letter-spacing: -0.036em;
   line-height: 1.15;
@@ -981,7 +750,7 @@ a.menu-row:hover { background: var(--control-hover); }
 .feature-copy { max-width: 560px; }
 
 .feature-copy h3 {
-  font-size: clamp(22px, 2.2vw, 27px);
+  font-size: clamp(26px, 3vw, 38px);
   font-weight: 600;
   letter-spacing: -0.4px;
   line-height: 1.2;
@@ -989,14 +758,21 @@ a.menu-row:hover { background: var(--control-hover); }
 }
 
 .feature-copy p {
-  font-size: 15px;
+  font-size: 18px;
   color: var(--muted);
   line-height: 1.65;
   margin: 0;
 }
 
-.feature-visual { display: flex; justify-content: flex-end; min-width: 0; }
-.feature:nth-child(even) .feature-visual { justify-content: flex-start; }
+.feature-visual {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(16px, 4vw, 56px);
+  background: linear-gradient(135deg, var(--accent-soft), #ffaf532e);
+  border-radius: 26px;
+}
+.feature:nth-child(odd) .feature-visual { background: linear-gradient(140deg, #889cff33, #9975ef24); }
 
 /* ---------- Mock frame ----------
    All four feature visuals sit in one frame now. Two of them used to carry a
@@ -1173,7 +949,7 @@ a.menu-row:hover { background: var(--control-hover); }
 .join-go {
   flex: 0 0 44px;
   height: 44px;
-  border-radius: var(--radius-md);
+  border-radius: 50%;
   background: var(--accent);
   color: #fff;
   display: flex;
@@ -1319,68 +1095,6 @@ a.menu-row:hover { background: var(--control-hover); }
   font-size: 15px;
   letter-spacing: 1.2px;
   color: var(--text);
-}
-
-/* ---------- Small features grid ---------- */
-
-/* A section head with no subtitle carries its own gap, since .section-sub is
-   normally what holds the head off the content under it. */
-.tiles {
-  margin-top: 46px;
-  display: grid;
-  /* Six columns so the cells below can take unequal widths out of one grid. */
-  grid-template-columns: repeat(6, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-}
-
-/* Three rows of two unequal cells rather than six identical ones. The wide
-   cell alternates side by row, so the eye crosses the block instead of
-   scanning down a spreadsheet. The spans always total six, which is what keeps
-   the hairlines lining up. */
-.tile:nth-child(1) { grid-column: span 2; }
-.tile:nth-child(2) { grid-column: span 4; }
-.tile:nth-child(3) { grid-column: span 3; }
-.tile:nth-child(4) { grid-column: span 3; }
-.tile:nth-child(5) { grid-column: span 4; }
-.tile:nth-child(6) { grid-column: span 2; }
-
-/* The hairlines are the grid's own gaps showing through, so a tile only has
-   to paint its background — no per-tile border arithmetic at the edges. */
-.tile {
-  background: var(--canvas);
-  padding: 28px 26px 30px;
-}
-/* No hover. These are not controls and nothing happens when one is
-   clicked, so lighting under the cursor promised something. */
-
-.tile-glyph {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-md);
-  background: var(--accent-soft);
-  color: var(--accent-text);
-  margin-bottom: 16px;
-}
-.tile h3 {
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.2px;
-  margin: 0 0 7px;
-}
-
-.tile p {
-  max-width: 480px;
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.6;
-  margin: 0;
 }
 
 /* ---------- The seal, animated ----------
@@ -1634,90 +1348,10 @@ a.menu-row:hover { background: var(--control-hover); }
   16%, 40%      { stroke: var(--accent); fill: var(--accent-soft); }
 }
 
-/* ---------- Static first run warning ---------- */
-.ss {
-  width: 100%;
-  max-width: 520px;
-  box-sizing: border-box;
-  background: var(--elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  padding: 24px;
-  box-shadow: var(--shadow-panel);
-}
-
-.ss-head { display: flex; align-items: center; gap: 11px; }
-
-.ss-shield {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-md);
-  background: var(--accent-soft);
-  color: var(--accent-text);
-}
-
-.ss-title { margin: 0; font-size: 13px; font-weight: 600; }
-.ss-sub { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); }
-
-/* The first step stays visible alongside the final action. */
-.ss-more {
-  margin: 14px 0 0;
-  font-size: 12.5px;
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  width: fit-content;
-  padding: 3px 6px;
-  margin-left: -6px;
-  border-radius: var(--radius-sm);
-  color: var(--muted);
-}
-
-
-.ss-reveal { height: auto; opacity: 1; }
-
-.ss-file {
-  margin: 14px 0 0;
-  font-size: 12px;
-  color: var(--muted);
-}
-.ss-file b { color: var(--text); font-family: var(--mono); font-weight: 500; }
-
-.ss-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.ss-btn {
-  font-size: 11.5px;
-  padding: 7px 11px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--muted);
-  /* A button label that breaks across two lines reads as a bug rather than as
-     a button. If the pair will not fit on one row they wrap as whole buttons,
-     while keeping the labels intact. */
-  white-space: nowrap;
-}
-
-.ss-btn--run {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent-text);
-}
-
 /* ---------- FAQ ---------- */
 
 .faq-list {
   max-width: 900px;
-  /* Same reason as .tiles above: this head has no subtitle to space it. */
   margin: 46px auto 0;
 }
 
@@ -1889,7 +1523,8 @@ a.menu-row:hover { background: var(--control-hover); }
 
 .footer-links {
   display: flex;
-  gap: 22px;
+  flex-wrap: wrap;
+  gap: 10px 22px;
 }
 
 .footer-row a {
@@ -2100,37 +1735,11 @@ a.menu-row:hover { background: var(--control-hover); }
   transform: none;
 }
 
-/* --- Groups that stagger their own children --- */
-
-/* The container stops animating so its children can. Without this the two
-   fades multiply and the last tile arrives at a third of the opacity it
-   should. */
-.js .tiles[data-reveal],
 .js .feature[data-reveal] {
   opacity: 1;
   transform: none;
   transition: none;
 }
-
-.js .tiles[data-reveal] > .tile {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s),
-              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s),
-              background 0.25s ease;
-}
-.js .tiles[data-reveal].revealed > .tile {
-  opacity: 1;
-  transform: none;
-}
-
-/* 70ms apart. Under about 50 the stagger stops reading as one; over about 100
-   the last cell is visibly late and the row looks broken rather than timed. */
-.tiles > :nth-child(2) { --delay: 0.07s; }
-.tiles > :nth-child(3) { --delay: 0.14s; }
-.tiles > :nth-child(4) { --delay: 0.21s; }
-.tiles > :nth-child(5) { --delay: 0.28s; }
-.tiles > :nth-child(6) { --delay: 0.35s; }
 
 /* --- Feature rows: the picture comes in from the side it lives on --- */
 
@@ -2176,7 +1785,6 @@ a.menu-row:hover { background: var(--control-hover); }
   /* The staggered groups and the sideways entrance, all off. Everything they
      animate is a starting position, so removing the animation leaves the
      finished layout rather than an empty one. */
-  .js .tiles[data-reveal] > .tile,
   .js .feature[data-reveal] .feature-copy,
   .js .feature[data-reveal] .feature-visual {
     opacity: 1;
@@ -2191,32 +1799,6 @@ a.menu-row:hover { background: var(--control-hover); }
   .seal-card,
   .seal-hex-strip { animation: none; }
   .seal-packet { animation: none; left: 100%; opacity: 1; }
-
-  /* The wave keeps a profile rather than flattening to a line: the staggered
-     scale is what gives it a shape, so a shape has to be kept by hand once the
-     animation is gone. Eight buckets repeating, not a trig function: sin() and
-     abs() in calc() are recent enough that where they are missing the whole
-     declaration is dropped, and the fallback there would be the flat line this
-     rule exists to avoid. */
-  .wave span,
-  .js .wave[data-reveal] span,
-  .js .wave[data-reveal].revealed span {
-    animation: none;
-    color: rgba(var(--muted-rgb), 0.32);
-    box-shadow: none;
-    transform: scaleY(0.3);
-    /* No entrance: the band is simply already there, tapered ends and all. */
-    height: var(--h);
-    opacity: 1;
-    transition: none;
-  }
-  .wave span:nth-child(8n + 2) { transform: scaleY(0.52); }
-  .wave span:nth-child(8n + 3) { transform: scaleY(0.74); }
-  .wave span:nth-child(8n + 4) { transform: scaleY(0.9); }
-  .wave span:nth-child(8n + 5) { transform: scaleY(0.96); }
-  .wave span:nth-child(8n + 6) { transform: scaleY(0.82); }
-  .wave span:nth-child(8n + 7) { transform: scaleY(0.6); }
-  .wave span:nth-child(8n + 8) { transform: scaleY(0.4); }
 
   /* The network holds still, and holds a frame that still reads: the graph at
      full size, one wave of nodes lit, and the far node at rest. */
@@ -2234,48 +1816,6 @@ a.menu-row:hover { background: var(--control-hover); }
 }
 
 /* ---------- Responsive ---------- */
-
-@media (max-width: 980px) {
-  /* The corner still holds at this width, which is the case the app itself is
-     tuned for: 880px is the narrowest window it will open at. */
-  .hero {
-    min-height: 0;
-    display: block;
-    padding: 64px 0 150px;
-  }
-  .hero-copy {
-    width: auto;
-    /* The lane the art keeps for itself, the way HomeScreen sizes its copy
-       column against artLane. Without it the two start overlapping around
-       700px, where the piece is still in the corner. */
-    max-width: min(520px, calc(100% - 320px));
-    margin-left: 24px;
-    margin-right: 24px;
-  }
-  /* The copy column is 520px here rather than 760, so the headline is sized
-     against that instead: the Russian first line measures 500px at 34px, and
-     the step above it wraps inside itself. */
-  .hero h1 { font-size: clamp(1.625rem, 3.5vw, 2.125rem); }
-  .hero h1 span { display: block; }
-
-  /* Three facts side by side need more width than this column has, and a row
-     that wraps two-and-one reads as a mistake. Stacked, they are a list. */
-  .hero-facts { gap: 9px; flex-direction: column; margin-top: 28px; }
-
-  /* right: -14px here used to push the piece past the hero, where
-     .hero-art’s own clipping cut it off. */
-  .hero-art { --art-w: min(46%, 260px); }
-  .hero-art img { right: calc(var(--edge) - 14px); }
-
-  /* Four columns, so the bento keeps two cells per row at half the spans. */
-  .tiles { grid-template-columns: repeat(4, 1fr); }
-  .tile:nth-child(1) { grid-column: span 2; }
-  .tile:nth-child(2) { grid-column: span 2; }
-  .tile:nth-child(3) { grid-column: span 2; }
-  .tile:nth-child(4) { grid-column: span 2; }
-  .tile:nth-child(5) { grid-column: span 2; }
-  .tile:nth-child(6) { grid-column: span 2; }
-}
 
 @media (max-width: 860px) {
   .feature {
@@ -2320,19 +1860,17 @@ a.menu-row:hover { background: var(--control-hover); }
 }
 
 @media (max-width: 720px) {
-  .container { padding: 0 var(--edge); }
+  .container { padding-inline: var(--edge); }
+  .header-row { gap: 6px; }
+  .footer-row { padding-block: 24px; }
   .section { padding: 72px var(--edge); }
   .page { padding: 56px var(--pad) 88px; }
   .site-nav { display: none; }
   .burger { display: block; }
 
-  /* One column, so every span has to collapse with it or the cells overflow
-     the grid they are given. */
-  .tiles { grid-template-columns: 1fr; }
-  .tile:nth-child(n) { grid-column: span 1; }
   /* With the nav gone the control is the whole right side of the bar, and it
      tightens rather than push the wordmark off the left of it. */
-  .header-right { gap: 14px; }
+  .header-right { gap: 8px; }
 
   /* A touch target rather than a desktop one. 34x28 is above the 28x28 floor
      but well under the 44x44 a finger wants, and missing it switches the
@@ -2344,23 +1882,7 @@ a.menu-row:hover { background: var(--control-hover); }
   .toc ol { columns: 1; }
   .faq-item summary { font-size: 15px; padding: 18px 12px; margin: 0 -12px; }
 
-  .cta-desktop { display: none; }
-  .cta-mobile { display: flex; }
-}
 
-@media (max-width: 620px) {
-  /* Too narrow for a corner: a piece small enough to leave the copy its width
-     is too small to read as anything. It comes out of the corner and stands
-     under the text instead. */
-  .hero { padding: 56px 0 40px; }
-  .hero-copy { margin: 0 auto; padding: 0 var(--pad); max-width: 520px; }
-  .hero-art { position: static; overflow: visible; }
-  .hero-art img {
-    position: static;
-    width: 220px;
-    margin: 28px auto 0;
-    right: auto;
-  }
 }
 
 /* --- Join page (join/index.html) -------------------------------------------

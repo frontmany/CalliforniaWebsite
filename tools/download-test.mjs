@@ -18,7 +18,7 @@ function element(attributes = {}) {
   };
 }
 
-for (const platform of ["Windows", "Linux"]) {
+for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android"]) {
   for (const offline of [true, false]) {
     const button = element({ href: windowsUrl });
     const rows = [
@@ -31,7 +31,6 @@ for (const platform of ["Windows", "Linux"]) {
     const page = {
       "download-btn": button,
       "download-label": element(),
-      "download-meta": element(),
     };
     let metadataRequested = false;
     const timers = [];
@@ -67,8 +66,8 @@ for (const platform of ["Windows", "Linux"]) {
     await new Promise(resolve => setImmediate(resolve));
     assert.ok(metadataRequested, "initialization must reach the metadata request");
     assert.ok(!storage.has("callifornia-accepted"));
-    assert.equal(button.getAttribute("href"), platform === "Windows" ? windowsUrl
-      : offline ? releasesUrl : "https://example.com/app.deb");
+    assert.equal(button.getAttribute("href"), !platform.startsWith("Linux") || platform.includes("Android") ? windowsUrl
+      : offline ? releasesUrl : platform.includes("Fedora") ? "https://example.com/app.rpm" : "https://example.com/app.deb");
     for (const row of rows) assert.ok(row.getAttribute("href"));
     rows[2].events.click();
     assert.equal(button.getAttribute("href"), offline ? releasesUrl : "https://example.com/app.rpm");
@@ -79,4 +78,4 @@ for (const platform of ["Windows", "Linux"]) {
     assert.equal(context.window.location.href, "thanks.html");
   }
 }
-console.log("download: 4 platform/network scenarios passed");
+console.log("download: 8 platform/network scenarios passed");

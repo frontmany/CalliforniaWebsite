@@ -2,10 +2,7 @@
 //
 // Both times an edit left a comment with a closing */ and no opening /*. CSS
 // does not complain: the orphaned prose is parsed as a selector, the parser
-// discards everything until it finds its way out, and the rule that happened to
-// sit next is silently gone. The first time it took the whole .ss block with it
-// and the diagram on the home page stood frozen; the second time it took the
-// same block again and the diagram lost its card.
+// discards everything until it finds its way out.
 //
 // Nothing about it is visible in a diff. So it gets a check.
 //
@@ -56,12 +53,11 @@ if (depth > 0) problems.push(`не закрыто фигурных скобок:
 // 3. Selectors this site would lose a whole component without. A swallowed
 //    block takes its rules with it, and this is the cheapest way to notice.
 const REQUIRED = [
-  ".ss {", ".ss-more {", ".ss-reveal {", ".ss-btn {",
+  ".preview {", ".messages {", ".btn-primary {",
   ".seal {", ".seal-card {", ".seal-wire {",
-  ".wave {", ".wave span {",
   ".net {", ".net-node {", ".net-pulse {",
   ".burger {", ".burger-menu {",
-  ".mock {", ".tiles {", ".hero-facts {"
+  ".mock {", ".intro {", ".feature-visual {"
 ];
 for (const sel of REQUIRED) {
   if (!css.includes(sel)) problems.push(`потеряно правило: ${sel}`);

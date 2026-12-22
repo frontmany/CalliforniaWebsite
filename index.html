@@ -35,10 +35,6 @@
   </script>
 </head>
 <body>
-  <!-- The app's ScreenBackdrop: two accent washes and a dot grain over the
-       flat canvas. One element; the rest is drawn in CSS. -->
-  <div class="backdrop" aria-hidden="true"></div>
-
   <!-- A plain sticky bar. -->
   <header class="site-header">
     <div class="container header-row">
@@ -56,7 +52,7 @@
 
         <!-- The same four links for a phone, where the row above does not fit.
              A details element rather than a scripted panel, so it opens with no
-             JavaScript, which is how the download picker and the FAQ on this
+             JavaScript, which is how the FAQ on this
              site already work. It carries its own copy of the links because a
              closed details hides its content in the user agent stylesheet, and
              one nav cannot be both a row here and a panel there. -->
@@ -86,163 +82,78 @@
   </header>
 
   <main id="top">
-    <!-- HomeScreen.qml's own composition: eyebrow, one oversized headline and
-         the actions at the window's left inset, the character bleeding in from
-         the bottom-right corner and cropped by it. -->
-    <section class="hero">
-      <div class="hero-copy">
-        <h1 data-i18n-html="hero.title">Chat, play, work.<br /><span>The key stays with you</span></h1>
-        <ul class="hero-facts" role="list">
-          <li data-i18n="hero.fact.free">Free, and no ads</li>
-          <li data-i18n="hero.fact.os">Windows 10, 11 and Linux</li>
-          <li data-i18n="hero.fact.product">Calls, meetings and chats</li>
-        </ul>
-
+    <section class="intro">
+      <h1>Callifornia</h1>
+      <p data-i18n="hero.lead">Private chats and video calls with end-to-end encryption.</p>
+      <div class="cta-desktop">
+          <a id="download-btn" class="btn-primary" href="https://callifornia-download.storage.yandexcloud.net/stable/CalliforniaSetup.exe" rel="noopener" download>
+            <span id="download-label">Download for Windows</span></a>
+      </div>
         <div class="cta-mobile">
           <span class="mobile-badge" data-i18n="mobile.badge">Made for computers</span>
           <p class="mobile-text" data-i18n="mobile.text">Downloads are available for Windows and Linux. Apps for iOS and Android are in development.</p>
         </div>
-      </div>
-
-      <!-- The app's own hero art, in the corner it sits in there. It draws a
-           different pose of the same character every time Home comes up; the
-           site keeps one per page, and this is the one that says hello. -->
-      <div class="hero-art" aria-hidden="true">
-        <img src="assets/mascot-wave.webp" alt="" width="660" height="700" fetchpriority="high" />
-      </div>
     </section>
 
-
-    <!-- A band of sound between the hero and the features. It is the one
-         thing on the page that is purely a breath rather than an argument, and
-         it is honest about the product in the way a picture of a fake call was
-         not: this is an app people talk through.
-
-         Two animations per bar, both on the bar itself. The height runs on a
-         negative stagger, which makes the row read as one wave travelling
-         rather than a hundred bars twitching. The colour runs on a positive
-         one, so a light crosses the band left to right. The glow is
-         box-shadow in currentColor, so it brightens and fades with the colour
-         instead of needing a rule of its own. -->
-    <div class="waveband" aria-hidden="true">
-      <div class="container">
-        <div class="wave" data-reveal>
-          <span style="--i:0"></span>
-          <span style="--i:1"></span>
-          <span style="--i:2"></span>
-          <span style="--i:3"></span>
-          <span style="--i:4"></span>
-          <span style="--i:5"></span>
-          <span style="--i:6"></span>
-          <span style="--i:7"></span>
-          <span style="--i:8"></span>
-          <span style="--i:9"></span>
-          <span style="--i:10"></span>
-          <span style="--i:11"></span>
-          <span style="--i:12"></span>
-          <span style="--i:13"></span>
-          <span style="--i:14"></span>
-          <span style="--i:15"></span>
-          <span style="--i:16"></span>
-          <span style="--i:17"></span>
-          <span style="--i:18"></span>
-          <span style="--i:19"></span>
-          <span style="--i:20"></span>
-          <span style="--i:21"></span>
-          <span style="--i:22"></span>
-          <span style="--i:23"></span>
-          <span style="--i:24"></span>
-          <span style="--i:25"></span>
-          <span style="--i:26"></span>
-          <span style="--i:27"></span>
-          <span style="--i:28"></span>
-          <span style="--i:29"></span>
-          <span style="--i:30"></span>
-          <span style="--i:31"></span>
-          <span style="--i:32"></span>
-          <span style="--i:33"></span>
-          <span style="--i:34"></span>
-          <span style="--i:35"></span>
-          <span style="--i:36"></span>
-          <span style="--i:37"></span>
-          <span style="--i:38"></span>
-          <span style="--i:39"></span>
-          <span style="--i:40"></span>
-          <span style="--i:41"></span>
-          <span style="--i:42"></span>
-          <span style="--i:43"></span>
-          <span style="--i:44"></span>
-          <span style="--i:45"></span>
-          <span style="--i:46"></span>
-          <span style="--i:47"></span>
-          <span style="--i:48"></span>
-          <span style="--i:49"></span>
-          <span style="--i:50"></span>
-          <span style="--i:51"></span>
-          <span style="--i:52"></span>
-          <span style="--i:53"></span>
-          <span style="--i:54"></span>
-          <span style="--i:55"></span>
-          <span style="--i:56"></span>
-          <span style="--i:57"></span>
-          <span style="--i:58"></span>
-          <span style="--i:59"></span>
-          <span style="--i:60"></span>
-          <span style="--i:61"></span>
-          <span style="--i:62"></span>
-          <span style="--i:63"></span>
-          <span style="--i:64"></span>
-          <span style="--i:65"></span>
-          <span style="--i:66"></span>
-          <span style="--i:67"></span>
-          <span style="--i:68"></span>
-          <span style="--i:69"></span>
-          <span style="--i:70"></span>
-          <span style="--i:71"></span>
-          <span style="--i:72"></span>
-          <span style="--i:73"></span>
-          <span style="--i:74"></span>
-          <span style="--i:75"></span>
-          <span style="--i:76"></span>
-          <span style="--i:77"></span>
-          <span style="--i:78"></span>
-          <span style="--i:79"></span>
-          <span style="--i:80"></span>
-          <span style="--i:81"></span>
-          <span style="--i:82"></span>
-          <span style="--i:83"></span>
-          <span style="--i:84"></span>
-          <span style="--i:85"></span>
-          <span style="--i:86"></span>
-          <span style="--i:87"></span>
-          <span style="--i:88"></span>
-          <span style="--i:89"></span>
-          <span style="--i:90"></span>
-          <span style="--i:91"></span>
-          <span style="--i:92"></span>
-          <span style="--i:93"></span>
-          <span style="--i:94"></span>
-          <span style="--i:95"></span>
-          <span style="--i:96"></span>
-          <span style="--i:97"></span>
-          <span style="--i:98"></span>
-          <span style="--i:99"></span>
+    <div class="stage">
+      <svg class="ribbon" viewBox="0 0 1440 620" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="sunset" x2="0.28" y2="1">
+            <stop stop-color="#ffce74"/><stop offset=".46" stop-color="#ff802d"/><stop offset="1" stop-color="#de4225"/>
+          </linearGradient>
+          <linearGradient id="fold" x2=".2" y2="1">
+            <stop stop-color="#ec4c24"/><stop offset="1" stop-color="#ffb452"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#sunset)" d="M0 64C330 130 446 675 930 332S1300 42 1440 5V330Q1120 634 676 611T0 312Z"/>
+        <path fill="url(#fold)" d="M0 200Q262 226 509 457T1440 129V349Q1153 635 652 604T0 386Z"/>
+        <path fill="url(#sunset)" d="M0 272C260 256 531 756 1087 400Q1330 243 1440 255V373Q1064 672 560 604T0 404Z"/>
+      </svg>
+      <div class="preview" role="img" data-i18n-aria-label="demo.alt" aria-label="Callifornia chat preview with a voice message and a photo">
+        <div class="inbox">
+          <strong data-i18n="demo.chats">Chats</strong>
+          <div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span data-i18n="demo.search">Search</span></div>
+          <div class="contact"><i>A</i><div>Anna K.<small data-i18n="demo.last">See you at seven!</small></div><time>18:14</time></div>
+          <div class="contact"><i>M</i><div>Max R.<small data-i18n="demo.voice">Voice message</small></div><time>17:48</time></div>
+          <div class="contact"><i>D</i><div>Dana L.<small>poster.pdf</small></div><time>16:30</time></div>
+          <div class="contact"><i>I</i><div>Ivan S.<small data-i18n="demo.thanks">Thanks!</small></div><time>13:25</time></div>
+          <div class="contact"><i>S</i><div>Sofia V.<small data-i18n="demo.photo">Photo</small></div><time>11:09</time></div>
+        </div>
+        <div class="thread">
+          <div class="chat-head">
+            <i>A</i><div>Anna K.<small data-i18n="mock.presence.online">Online</small></div>
+            <svg viewBox="0 0 24 24"><path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q0 2-4 1A19 19 0 0 1 3 7Q2 3 4 3Z"/></svg>
+            <svg viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/></svg>
+          </div>
+          <div class="messages">
+            <div><span data-i18n="demo.ask">Walk in the park tonight?</span><time>18:10</time></div>
+            <div class="own"><span data-i18n="demo.reply">Someone’s already waiting by the door</span><time>18:11 ✓✓</time></div>
+            <div class="own picture"><img src="assets/mascot-sit.webp" alt="" width="134" height="134"/></div>
+            <div class="voice">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 6v12l9-6Z"/></svg>
+              <svg viewBox="0 0 120 30"><path d="M2 13v4M6 11v8M10 8v14M14 12v6M18 9v12M22 6v18M26 2v26M30 6v18M34 10v10M38 7v16M42 11v8M46 13v4M50 11v8M54 13v4M58 9v12M62 5v20M66 8v14M70 3v24M74 6v18M78 9v12M82 11v8M86 9v12M90 12v6M94 13v4M98 10v10M102 8v14M106 11v8M110 12v6M114 13v4M118 14v2"/></svg>
+              <time>0:08</time>
+            </div>
+            <div><span data-i18n="demo.last">See you at seven!</span><time>18:14</time></div>
+          </div>
+          <div class="compose">
+            <svg viewBox="0 0 24 24"><path d="m21 11-9 9A6 6 0 0 1 3 12L13 2a4 4 0 0 1 6 6L9 18a2 2 0 0 1-3-3l9-9"/></svg>
+            <span data-i18n="demo.write">Write a message…</span>
+            <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4"/></svg>
+          </div>
         </div>
       </div>
     </div>
 
     <section id="features" class="section container">
-      <div data-reveal>
-        <h2 class="section-title" data-i18n="features.title">Calls, meetings and chats</h2>
-      </div>
-
+      <h2 class="section-title" data-i18n="features.title">Inside Callifornia</h2>
       <div class="feature" data-reveal>
         <div class="feature-copy">
           <h3 data-i18n="f1.title">A meeting starts with a link</h3>
           <p data-i18n="f1.text">Create a meeting and send its link to the group. Talk with audio or video, share your screen and send messages without leaving the call.</p>
         </div>
         <div class="feature-visual">
-          <!-- All four visuals share this frame. The bar carries the label the
+          <!-- All three visuals share this frame. The bar carries the label the
                eyebrow used to, so the caption sits on the picture rather than
                floating above it. -->
           <div class="mock" aria-hidden="true">
@@ -372,99 +283,8 @@
         </div>
       </div>
 
-      <div class="feature">
-        <div class="feature-copy">
-          <h3 data-i18n="f4.title">Signed updates</h3>
-          <p data-i18n="f4.text">On Windows, updates download in the background and apply after a restart. On Linux, your package manager installs them. Update signatures are checked before installation.</p>
-        </div>
-        <div class="feature-visual">
-          <!-- Static installation guide, kept the same width as the other mockups. -->
-          <div class="ss" aria-hidden="true">
-            <div class="ss-head">
-              <span class="ss-shield">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
-              </span>
-              <div>
-                <p class="ss-title" data-i18n="warn.mock.title">Windows protected your PC</p>
-                <p class="ss-sub" data-i18n="warn.mock.sub">Unrecognised publisher</p>
-              </div>
-            </div>
-
-            <p class="ss-more" data-i18n="warn.mock.more">More info</p>
-
-            <div class="ss-reveal">
-              <p class="ss-file"><span data-i18n="warn.mock.app">App</span> <b>CalliforniaSetup.exe</b></p>
-              <div class="ss-actions">
-                <span class="ss-btn ss-btn--run" data-i18n="warn.mock.run">Run anyway</span>
-                <span class="ss-btn" data-i18n="warn.mock.no">Don't run</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
 
-    <section class="section container">
-      <div data-reveal>
-        <h2 class="section-title" data-i18n="also.title">More than the call itself</h2>
-      </div>
-
-      <div class="tiles" data-reveal>
-        <div class="tile">
-          <span class="tile-glyph">
-            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg>
-          </span>
-          <h3 data-i18n="also.share.title">Screen sharing</h3>
-          <p data-i18n="also.share.text">Show one window or your whole screen. Keep the camera on while you present.</p>
-        </div>
-        <div class="tile">
-          <span class="tile-glyph">
-            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5 8.38 8.38 0 0 1 8.5 8.5z"/></svg>
-          </span>
-          <h3 data-i18n="also.chat.title">Messages and files</h3>
-          <p data-i18n="also.chat.text">Send text, files, voice and video messages. Reply, edit or search for what you need.</p>
-        </div>
-        <div class="tile">
-          <span class="tile-glyph">
-            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v5.1l3.4 2"/></svg>
-          </span>
-          <h3 data-i18n="also.history.title">Call history</h3>
-          <p data-i18n="also.history.text">Incoming, outgoing and missed calls in one list. Open a conversation or call back from your history.</p>
-        </div>
-        <div class="tile">
-          <span class="tile-glyph">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12a1.5 1.5 0 0 1 1.5 1.5v15.2a.8.8 0 0 1-1.24.67L12 16.6l-6.26 4.27A.8.8 0 0 1 4.5 20.2V5A1.5 1.5 0 0 1 6 3.5Z"/></svg>
-          </span>
-          <h3 data-i18n="also.saved.title">Saved</h3>
-          <p data-i18n="also.saved.text">Keep notes and files for yourself, or save a message by forwarding it. Everything is available on your paired computers.</p>
-        </div>
-        <div class="tile">
-          <span class="tile-glyph">
-            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-          </span>
-          <h3 data-i18n="also.device.title">Connected devices</h3>
-          <p data-i18n="also.device.text">Confirm a new computer with a code from a trusted device. Your conversations will be available on both.</p>
-        </div>
-        <div class="tile">
-          <span class="tile-glyph">
-            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/><path d="M3 3l18 18"/></svg>
-          </span>
-          <h3 data-i18n="also.private.title">No ads or trackers</h3>
-          <p data-i18n="also.private.text">No ads, trackers or analytics. Calls are never recorded, and you choose whether to send crash reports.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- This slot used to hold "on a call in three steps": download, sign up,
-         call, which is the install path of every application ever written and
-         said nothing this page had not already said twice. What stands here
-         instead is the one claim the page leans on hardest and had never
-         actually shown: the same message, in the three places it exists, with
-         the middle one being what the service holds.
-
-         The motion is the point rather than decoration. It runs on a loop
-         rather than once on reveal, and every part of it is CSS: no script
-         drives it, so it cannot arrive late or fail to arrive. -->
     <section id="how" class="section container">
       <div class="section-head--center" data-reveal>
         <h2 class="section-title" data-i18n="seal.title">Readable only at either end</h2>
@@ -524,7 +344,7 @@
             <svg class="faq-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </summary>
           <div class="faq-answer">
-            <p data-i18n-html="faq.platforms.a">Windows 10 and 11 and Linux on 64 bit PCs. Linux packages are available as .deb for Debian and Ubuntu and .rpm for Fedora and RHEL, with a beta badge. macOS, iOS and Android are in development and are not available to download yet.</p>
+            <p data-i18n-html="faq.platforms.a">Windows 10 and 11 and Linux on 64 bit PCs. Linux packages are available as .deb for Debian and Ubuntu and .rpm for Fedora and RHEL, in beta. macOS, iOS and Android are in development and are not available to download yet.</p>
           </div>
         </details>
         <details class="faq-item">

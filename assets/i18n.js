@@ -45,45 +45,30 @@
     "page.index.title": "Callifornia, зашифрованные звонки, встречи и чаты",
     "page.index.desc":
       "Бесплатные звонки, встречи по ссылке и личные чаты для Windows и Linux. Сообщения, файлы, звук и видео шифруются на вашем компьютере.",
-    // Было «Общайся, играй, работай. Безупречный вид. Бескомпромиссная
-    // безопасность.» Первая строка осталась целиком, только на «вы», как весь
-    // остальной сайт. Двух оценок, которые нечем подтвердить, больше нет: на
-    // их месте одно утверждение, которое читатель может проверить и которое
-    // конкурент повторить не может.
-    "hero.title":
-      "Общайтесь, играйте, работайте.<br /><span>Ключ остаётся у вас</span>",
-    "hero.fact.free": "Бесплатно и без рекламы",
-    "hero.fact.os": "Windows 10, 11 и Linux",
-    "hero.fact.product": "Звонки, встречи и чаты",
+    "hero.lead": "Чаты и видеозвонки со сквозным шифрованием.",
+    "demo.alt": "Пример чата в Callifornia с голосовым сообщением и фото",
+    "demo.chats": "Чаты",
+    "demo.search": "Поиск",
+    "demo.last": "До встречи в семь!",
+    "demo.voice": "Голосовое сообщение",
+    "demo.thanks": "Спасибо!",
+    "demo.photo": "Фото",
+    "demo.ask": "Погуляем вечером в парке?",
+    "demo.reply": "Кое-кто уже ждёт у двери",
+    "demo.write": "Написать сообщение…",
 
     "aria.other": "Другие платформы",
-    "os.beta": "Бета",
-    "os.soon": "В разработке",
-
-    // Rows of the download menu. The titles are file names and platform names,
-    // so only the lines under them are translated.
-    "menu.win.sub": "10 и 11, 64 бита",
-    "menu.deb.sub": "Debian и Ubuntu",
-    "menu.rpm.sub": "Fedora и RHEL",
-    "menu.mac.sub": "В разработке, скачать пока нельзя",
     "mobile.badge": "Для компьютеров",
     "mobile.text":
       "Скачать приложение можно для Windows и Linux. Версии для iOS и Android находятся в разработке.",
 
-    // Download button and the line under it, both redrawn from main.js.
+    // Download button label redrawn from main.js.
     "download.windows": "Скачать для Windows",
     "download.linux": "Скачать для Linux (.{pkg})",
-    "meta.ready": "Свежая версия готова, можно скачивать",
-    "meta.loading": "Загружаем…",
-    "meta.windows": "v{version}, {size} МБ, Windows 10/11 (64 бита)",
-    "meta.deb": "v{version}, {size} МБ, Debian/Ubuntu (.deb)",
-    "meta.rpm": "v{version}, {size} МБ, Fedora/RHEL (.rpm)",
     // A release from before the .rpm was measured. See main.js.
-    "meta.rpm.nosize": "v{version}, Fedora/RHEL (.rpm)",
-    "size.mb": "{size} МБ",
 
     "features.eyebrow": "Возможности",
-    "features.title": "Звонки, встречи и чаты",
+    "features.title": "Как устроена Callifornia",
 
     "f1.title": "Встреча начинается со ссылки",
     "f1.text":
@@ -113,32 +98,6 @@
     "mock.safety.hint":
       "Прочитайте вслух свою половину, собеседник читает свою. Если обе совпали, между вами никого нет",
 
-    "f4.title": "Подписанные обновления",
-    "f4.text":
-      "На Windows обновления скачиваются в фоне и устанавливаются при перезапуске. На Linux обновляет пакетный менеджер. Перед установкой проверяется подпись обновления.",
-
-    "also.eyebrow": "Что ещё внутри",
-    "also.title": "Разговором дело не заканчивается",
-    "also.share.title": "Показ экрана",
-    "also.share.text":
-      "Покажите одно окно или весь экран. Камеру можно оставить включённой во время показа.",
-    "also.chat.title": "Сообщения и файлы",
-    "also.chat.text":
-      "Отправляйте текст, файлы, голосовые и видеосообщения. Отвечайте, редактируйте и находите нужное поиском.",
-    "also.history.title": "История звонков",
-    "also.history.text":
-      "Входящие, исходящие и пропущенные в одном списке. Откройте переписку или перезвоните прямо из истории.",
-    "also.saved.title": "Сохранённое",
-    "also.saved.text":
-      "Оставляйте себе заметки и файлы или пересылайте важные сообщения. Всё доступно на связанных компьютерах.",
-    "also.device.title": "Связанные устройства",
-    "also.device.text":
-      "Подтвердите новый компьютер кодом с доверенного устройства. После этого переписка будет доступна на обоих.",
-    "also.private.title": "Без рекламы и трекеров",
-    "also.private.text":
-      "Без рекламы, трекеров и аналитики. Звонки не записываются, а отправку отчётов о сбоях вы включаете сами.",
-    // Блок на месте бывших трёх шагов. Показывает то самое утверждение, на
-    // котором держится вся страница, вместо того чтобы его объявлять.
     "seal.eyebrow": "Шифрование",
     "seal.title": "Читается только у собеседников",
     "seal.you": "На вашем компьютере",
@@ -153,7 +112,7 @@
       "Да. Ни подписки, ни таймера пробного периода, ни платных возможностей. Скачиваете, входите и звоните.",
     "faq.platforms.q": "Какие платформы поддерживаются?",
     "faq.platforms.a":
-      "Windows 10 и 11 и Linux на 64-битных компьютерах. Для Linux доступны пакеты .deb для Debian и Ubuntu и .rpm для Fedora и RHEL с меткой беты. macOS, iOS и Android находятся в разработке и пока недоступны для скачивания.",
+      "Windows 10 и 11 и Linux на 64-битных компьютерах. Для Linux доступны пакеты .deb для Debian и Ubuntu и .rpm для Fedora и RHEL в бета-версии. macOS, iOS и Android находятся в разработке и пока недоступны для скачивания.",
     "faq.smartscreen.q": "Windows предупредил о неизвестном приложении. Почему?",
     "faq.smartscreen.a1":
       "Так Microsoft SmartScreen осторожничает с новыми издателями. Установщик пока не подписан платным сертификатом, поэтому Windows показывает общее предупреждение. Нажмите «Подробнее», затем «Выполнить в любом случае».",
@@ -178,16 +137,7 @@
     // --- Download page ---
     "page.dl.title": "Скачать Callifornia",
     "page.dl.desc":
-      "Callifornia для Windows и Linux. Выберите платформу, посмотрите, что получите и сколько это весит, и забирайте.",
-    "dl.title": "Callifornia<br /><span>для компьютера</span>",
-    // Подписи внутри схемы предупреждения. Сама схема стоит на главной, в
-    // блоке про подпись, а ключи живут здесь, потому что это её одно место.
-    "warn.mock.title": "Система защитила ваш компьютер",
-    "warn.mock.sub": "Неизвестный издатель",
-    "warn.mock.more": "Подробнее",
-    "warn.mock.app": "Приложение",
-    "warn.mock.run": "Выполнить в любом случае",
-    "warn.mock.no": "Не выполнять",
+      "Скачайте Callifornia для Windows или Linux.",
 
     // --- The page after the click ---
     // "Апорт" is what you throw a stick and say, and "fetching" is what a dog
@@ -924,14 +874,7 @@
   // other English string is the markup itself.
   var EN = {
     "download.windows": "Download for Windows",
-    "download.linux": "Download for Linux (.{pkg})",
-    "meta.ready": "Latest version ready to download",
-    "meta.loading": "Loading…",
-    "meta.windows": "v{version}, {size} MB, Windows 10/11 (64 bit)",
-    "meta.deb": "v{version}, {size} MB, Debian/Ubuntu (.deb)",
-    "meta.rpm": "v{version}, {size} MB, Fedora/RHEL (.rpm)",
-    "meta.rpm.nosize": "v{version}, Fedora/RHEL (.rpm)",
-    "size.mb": "{size} MB"
+    "download.linux": "Download for Linux (.{pkg})"
   };
 
   var DICTS = { en: EN, ru: RU };

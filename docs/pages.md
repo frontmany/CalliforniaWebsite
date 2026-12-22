@@ -2,26 +2,16 @@
 
 ## Загрузка (`download.html`)
 
-Скачивание есть только на `download.html`. Ссылка `Download` стоит в шапке каждой
-страницы; на главной нет отдельной кнопки скачивания.
+На главной и на `download.html` одна кнопка с названием платформы. Для Linux
+выбирается пакет .deb, для Fedora, Red Hat и CentOS при наличии названия в
+User-Agent выбирается .rpm. Явный выбор пакета на `download.html` сохраняется
+в `callifornia-pkg`. Для остальных систем по умолчанию показан Windows.
+На странице загрузки доступны текстовые ссылки на остальные пакеты.
 
-**Установщик** лежит в Yandex Object Storage по постоянному адресу
-`https://callifornia-download.storage.yandexcloud.net/stable/CalliforniaSetup.exe`; релиз
-CalliforniaDesktop перезаписывает его и кладёт рядом неизменяемую копию
-`CalliforniaSetup-<версия>.exe`. `assets/main.js` читает из того же бакета
-`stable/latest.json` (`{version, size, sha256, platforms}`, его пишет тот же релиз) и
-рисует строку с версией и размером под кнопкой; бакет отдаёт `GET` и `HEAD` любому
-origin (CORS). Без ответа строка остаётся заглушкой. Сайт не нужно трогать при выпуске
-клиента: релиз обновляет бакет, страница подхватывает при следующей загрузке. Запасная
-ссылка, пока `latest.json` не загрузился: страница релизов
-`github.com/frontmany/CalliforniaDesktop/releases/latest` (`GITHUB_RELEASES_URL` в
-`main.js` и строки deb и rpm в `download.html`).
-
-**Платформы.** Windows ведёт на `stable/CalliforniaSetup.exe`. Linux (с пометкой Beta)
-ведёт на `.deb` и `.rpm` из `platforms["linux-x64"]` в `latest.json`. macOS пока
-выключенная строка «Скоро». Каждая строка показывает размер своего файла или никакого:
-`size` и `sha256` относятся к `.deb`, у `.rpm` свои `rpmSize` и `rpmSha256`; если их нет,
-строка `.rpm` остаётся без размера, а не берёт чужой.
+Windows использует постоянный адрес
+`https://callifornia-download.storage.yandexcloud.net/stable/CalliforniaSetup.exe`.
+Для Linux сайт читает ссылки из `platforms["linux-x64"]` в `stable/latest.json`.
+До получения данных и при ошибке ссылки Linux ведут на страницу релизов GitHub.
 
 **Ссылки на скачивание прямые.** Сайт не запрашивает и не хранит согласие с документами
 в браузере. Это делает установщик Windows перед установкой, в том числе для файла,

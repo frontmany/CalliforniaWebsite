@@ -1,8 +1,4 @@
-// Shared script for all pages: scroll-reveal, and (on the download page) the
-// platform picker and its version line. The theme is not here: it is
-// whatever the operating system asks for, which the stylesheet answers on its
-// own (see the top of style.css).
-//
+// Shared scroll effects and platform-aware downloads.
 // The installer itself is hosted on Yandex Object Storage at a stable,
 // versionless path (…/stable/CalliforniaSetup.exe) — the Download button's href
 // points straight at it, so downloads work with no JS at all. Everything in
@@ -332,16 +328,6 @@
     }
   })();
 
-  // --- Download meta + platform picker (download page only) ---------------------
-  // CI publishes latest.json next to the installer:
-  //   { version, size, sha256, platforms: { "linux-x64": { version, size,
-  //     sha256, deb, rpm } } }
-  // Top-level fields describe the Windows installer (see release.yml); Linux
-  // package URLs live under platforms["linux-x64"]. If the request fails
-  // (offline, CORS, storage down): Windows keeps its static href/label from
-  // the HTML; Linux falls back to the GitHub Releases page (see
-  // GITHUB_RELEASES_URL below), since there is no direct package link to
-  // fall back to without this fetch.
   // --- The page after the click ---------------------------------------------
   // Reached only by a download that has already started. Nothing here needs to
   // know which file it was: the page thanks you and shows three of the five
@@ -392,189 +378,57 @@
     }, 900);
   });
 
-  var meta = document.getElementById("download-meta");
-  if (!meta) return;
-
-  // The main action follows the detected or previously selected platform.
-  var downloadBtns = [document.getElementById("download-btn")];
-  var downloadLabels = [document.getElementById("download-label")];
-  // The split button's menu. Its rows ship with working hrefs (Windows on the
-  // installer, Linux on the releases page), so the control is useful before
-  // this file runs and if latest.json never answers.
-  var details = document.getElementById("download-details");
+  var button = document.getElementById("download-btn");
+  if (!button) return;
+  var label = document.getElementById("download-label");
   var menuRows = document.querySelectorAll(".menu-row[data-target]");
 
-  // Browsers don't expose enough to tell Debian/Ubuntu from Fedora/RHEL, so
-  // .deb is just the plurality guess — the pill row next to it is how anyone
-  // on an rpm-based distro corrects it, and that choice is remembered below.
-  var DEFAULT_PKG = "deb";
-
+  // Most Linux user agents omit the distribution. Keep the package links
+  // on the download page for anyone who needs a different format.
   function detectPlatform() {
     var ua = navigator.userAgent || "";
-    // Android reports "Linux" in its UA too; it must not steal the Linux
-    // pill (mobile visitors get the cta-mobile fallback regardless via CSS,
-    // but the state here should still reflect reality).
-    if (/Linux/.test(ua) && !/Android/.test(ua)) return "linux";
-    if (/Mac OS X|Macintosh/.test(ua)) return "macos";
-    return "windows";
+    return /Linux/.test(ua) && !/Android/.test(ua) ? "linux" : "windows";
   }
 
   var state = {
     platform: null,
     pkg: null,
   };
+  state.platform = detectPlatform();
+  state.pkg = /Fedora|Red Hat|CentOS/i.test(navigator.userAgent) ? "rpm" : "deb";
   try {
-    var savedPlatform = localStorage.getItem("callifornia-platform");
-    if (savedPlatform === "windows" || savedPlatform === "linux") state.platform = savedPlatform;
     var savedPkg = localStorage.getItem("callifornia-pkg");
     if (savedPkg === "deb" || savedPkg === "rpm") state.pkg = savedPkg;
   } catch (_e) {}
-  if (!state.platform) state.platform = detectPlatform() === "linux" ? "linux" : "windows";
-  if (!state.pkg) state.pkg = DEFAULT_PKG;
 
-  var latestData = null;
-  var fetchFailed = false;
-
-  /// Which menu row the button currently stands for.
-  function currentTarget() {
-    return state.platform === "linux" ? state.pkg : "windows";
-  }
-
-  function megabytes(bytes) {
-    return t("size.mb", { size: (bytes / (1024 * 1024)).toFixed(0) }) || "";
-  }
-
-  function renderMenu(linuxInfo) {
-    var target = currentTarget();
+  var packages = {};
+  function render() {
+    var linux = state.platform === "linux";
+    var target = linux ? state.pkg : "windows";
+    function url(key) {
+      return key === "windows" ? WIN_HREF : packages[key] || GITHUB_RELEASES_URL;
+    }
+    setHref(button, url(target));
+    var text = linux ? t("download.linux", { pkg: state.pkg }) : t("download.windows");
+    if (text && label) label.textContent = text;
     menuRows.forEach(function (row) {
       var key = row.getAttribute("data-target");
       row.classList.toggle("menu-row--on", key === target);
-
-      if (key === "windows") {
-        setHref(row, WIN_HREF);
-      } else if (linuxInfo) {
-        setHref(row, key === "rpm" ? linuxInfo.rpm : linuxInfo.deb);
-      }
-
-      var size = row.querySelector(".size");
-      if (!size) return;
-      // Each row's own figure or nothing. `size` in the linux entry is the
-      // .deb's, for the site that has always read it there; the .rpm carries
-      // its own, and a release from before that was published simply leaves
-      // the row without one rather than borrowing a number from a different
-      // file.
-      if (key === "windows" && latestData && latestData.size) {
-        size.textContent = megabytes(latestData.size);
-      } else if (key === "deb" && linuxInfo && linuxInfo.size) {
-        size.textContent = megabytes(linuxInfo.size);
-      } else if (key === "rpm" && linuxInfo && linuxInfo.rpmSize) {
-        size.textContent = megabytes(linuxInfo.rpmSize);
-      }
+      setHref(row, url(key));
     });
   }
-
-  function render() {
-    var isLinux = state.platform === "linux";
-    var linuxInfo = latestData && latestData.platforms && latestData.platforms["linux-x64"];
-    renderMenu(linuxInfo);
-    var href = WIN_HREF;
-    var label = t("download.windows");
-    var metaText = t("meta.ready");
-
-    if (isLinux) {
-      label = t("download.linux", { pkg: state.pkg });
-      if (linuxInfo) {
-        href = state.pkg === "rpm" ? linuxInfo.rpm : linuxInfo.deb;
-        var linuxVersion = String(linuxInfo.version || "").replace(/^v/, "");
-        if (linuxVersion) {
-          // Written out rather than built from a variable, so the three keys
-          // are greppable from here and from the dictionary.
-          if (state.pkg === "rpm" && linuxInfo.rpmSize) {
-            metaText = t("meta.rpm", {
-              version: linuxVersion,
-              size: (linuxInfo.rpmSize / (1024 * 1024)).toFixed(0)
-            });
-          } else if (state.pkg === "rpm") {
-            // A release published before the .rpm was measured. The link
-            // works; only the figure is missing, and it stays missing rather
-            // than showing the .deb's.
-            metaText = t("meta.rpm.nosize", { version: linuxVersion });
-          } else if (linuxInfo.size) {
-            metaText = t("meta.deb", {
-              version: linuxVersion,
-              size: (linuxInfo.size / (1024 * 1024)).toFixed(0)
-            });
-          }
-        }
-      } else {
-        // No versionless "latest" alias exists for the packages the way
-        // stable/CalliforniaSetup.exe does for Windows, so while latest.json is
-        // still loading (or failed) there is no direct file URL to offer.
-        // Point at the Releases page instead of leaving the label promising
-        // "Linux" while the href silently downloads the Windows installer.
-        href = GITHUB_RELEASES_URL;
-        metaText = fetchFailed ? t("meta.ready") : t("meta.loading");
-      }
-    } else if (latestData) {
-      var winVersion = String(latestData.version || "").replace(/^v/, "");
-      if (winVersion) {
-        metaText = t("meta.windows", {
-          version: winVersion,
-          size: (latestData.size / (1024 * 1024)).toFixed(0)
-        });
-      }
-    }
-
-    downloadBtns.forEach(function (btn) { setHref(btn, href); });
-    downloadLabels.forEach(function (el) { if (el && label) el.textContent = label; });
-    if (metaText) meta.textContent = metaText;
-  }
-
-  // The button and the line under it are written here, not marked up, so they
-  // have to be redrawn when the header switch changes the language.
   if (i18n) i18n.onChange(render);
-
-  function setPlatform(platform) {
-    state.platform = platform;
-    try { localStorage.setItem("callifornia-platform", platform); } catch (_e) {}
-    render();
-  }
-  function setPkg(pkg) {
-    state.pkg = pkg;
-    try { localStorage.setItem("callifornia-pkg", pkg); } catch (_e) {}
-    render();
-  }
-
-  // Picking a row downloads that file (the row is a link, and the click is
-  // left to do its job) and makes it the button, so the next visit starts
-  // where this one ended.
   menuRows.forEach(function (row) {
     row.addEventListener("click", function () {
       var key = row.getAttribute("data-target");
-      if (key === "windows") {
-        setPlatform("windows");
-      } else {
-        setPkg(key);
-        setPlatform("linux");
+      state.platform = key === "windows" ? "windows" : "linux";
+      if (state.platform === "linux") {
+        state.pkg = key;
+        try { localStorage.setItem("callifornia-pkg", key); } catch (_e) {}
       }
-      if (details) details.open = false;
+      render();
     });
   });
-
-  // A <details> closes on its own summary, and that is all it knows. The two
-  // things anybody expects of an open menu are these.
-  if (details) {
-    document.addEventListener("click", function (event) {
-      if (details.open && !details.contains(event.target)) details.open = false;
-    });
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && details.open) {
-        details.open = false;
-        var summary = details.querySelector("summary");
-        if (summary) summary.focus();
-      }
-    });
-  }
 
   render();
 
@@ -584,11 +438,10 @@
       return res.json();
     })
     .then(function (data) {
-      latestData = data;
+      packages = (data.platforms && data.platforms["linux-x64"]) || {};
       render();
     })
     .catch(function () {
-      fetchFailed = true;
-      render();
+      // Keep the GitHub Releases fallback for Linux.
     });
 })();
