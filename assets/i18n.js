@@ -55,6 +55,9 @@
       "Скачать приложение можно для Windows и Linux. Версии для iOS и Android находятся в разработке.",
 
     // Download button label redrawn from main.js.
+    "download.macos": "Скачать для macOS Preview",
+    "mac.requirements": "Чип Apple · macOS 14+ · Без нотарификации Apple",
+    "mac.guide": "Откройте DMG и перетащите Callifornia в «Программы». Apple не проверяла эту версию. Если macOS блокирует первый запуск, убедитесь, что скачали файл с сайта Callifornia. Затем откройте «Системные настройки» → «Конфиденциальность и безопасность» и разрешите запуск.",
     "download.windows": "Скачать для Windows",
     "download.linux": "Скачать для Linux (.{pkg})",
 
@@ -79,7 +82,7 @@
       "Да. Ни подписки, ни таймера пробного периода, ни платных возможностей. Скачиваете, входите и звоните.",
     "faq.platforms.q": "Какие платформы поддерживаются?",
     "faq.platforms.a":
-      "Windows 10 и 11 и Linux на 64-битных компьютерах. Для Linux доступны пакеты .deb для Debian и Ubuntu и .rpm для Fedora и RHEL в бета-версии. macOS, iOS и Android находятся в разработке и пока недоступны для скачивания.",
+      "Windows 10 и 11 и Linux на 64-битных компьютерах. Для Linux доступны пакеты .deb для Debian и Ubuntu и .rpm для Fedora и RHEL в бета-версии. Для Mac с чипом Apple и macOS 14 или новее доступна версия Preview. iOS и Android находятся в разработке и пока недоступны для скачивания.",
     "faq.smartscreen.q": "Windows предупредил о неизвестном приложении. Почему?",
     "faq.smartscreen.a1":
       "Так Microsoft SmartScreen осторожничает с новыми издателями. Установщик пока не подписан платным сертификатом, поэтому Windows показывает общее предупреждение. Нажмите «Подробнее», затем «Выполнить в любом случае».",
@@ -842,6 +845,7 @@
   // Only the strings main.js writes at runtime need an English entry; every
   // other English string is the markup itself.
   var EN = {
+    "download.macos": "Download for macOS Preview",
     "download.windows": "Download for Windows",
     "download.linux": "Download for Linux (.{pkg})"
   };

@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
 const source = await readFile(new URL("../assets/main.js", import.meta.url), "utf8");
+const macUrl = "https://callifornia-download.storage.yandexcloud.net/mac/preview/Callifornia-Preview.dmg";
 const windowsUrl = "https://callifornia-download.storage.yandexcloud.net/stable/CalliforniaSetup.exe";
 const releasesUrl = "https://github.com/frontmany/CalliforniaDesktop/releases/latest";
 
@@ -18,7 +19,7 @@ function element(attributes = {}) {
   };
 }
 
-for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android"]) {
+for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android", "Macintosh", "Macintosh iPad"]) {
   for (const offline of [true, false]) {
     const button = element({ href: windowsUrl });
     const second = element({ href: windowsUrl });
@@ -32,13 +33,13 @@ for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android"]) {
     const timers = [];
     const context = {
       window: { setTimeout(fn) { timers.push(fn); }, location: {} },
-      navigator: { userAgent: platform },
+      navigator: { userAgent: platform, maxTouchPoints: platform.includes("iPad") ? 5 : 0 },
       document: {
         getElementById(id) { return page[id] ?? null; },
         querySelector() { return null; },
         querySelectorAll(selector) {
           if (selector === "#download-btn, [data-download]") return [button, second];
-          if (selector === "#download-label, [data-download-label]") return [element(), element()];
+          if (selector === "#download-label, [data-download-label]") return [page["download-label"], element()];
           return [];
         },
         addEventListener(name, fn) { documentEvents[name] = fn; },
@@ -62,7 +63,8 @@ for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android"]) {
     await new Promise(resolve => setImmediate(resolve));
     assert.ok(metadataRequested, "initialization must reach the metadata request");
     assert.ok(!storage.has("callifornia-accepted"));
-    assert.equal(button.getAttribute("href"), !platform.startsWith("Linux") || platform.includes("Android") ? windowsUrl
+    if (platform === "Macintosh") assert.equal(page["download-label"].textContent, "Download for macOS Preview");
+    assert.equal(button.getAttribute("href"), platform === "Macintosh" ? macUrl : !platform.startsWith("Linux") || platform.includes("Android") ? windowsUrl
       : offline ? releasesUrl : platform.includes("Fedora") ? "https://example.com/app.rpm" : "https://example.com/app.deb");
     assert.equal(second.getAttribute("href"), button.getAttribute("href"));
     documentEvents.click({ target: { closest: () => second },
@@ -73,7 +75,7 @@ for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android"]) {
     }
     assert.equal(timers.length, 1);
     timers[0]();
-    assert.equal(context.window.location.href, "thanks.html");
+    assert.equal(context.window.location.href, platform === "Macintosh" ? "thanks.html?mac" : "thanks.html");
   }
 }
-console.log("download: 8 platform/network scenarios passed");
+console.log("download: 12 platform/network scenarios passed");

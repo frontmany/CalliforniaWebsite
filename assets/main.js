@@ -43,6 +43,7 @@
     });
   }
 
+  var MAC_HREF = "https://callifornia-download.storage.yandexcloud.net/mac/preview/Callifornia-Preview.dmg";
   var WIN_HREF = "https://callifornia-download.storage.yandexcloud.net/stable/CalliforniaSetup.exe";
   // Fallback while latest.json hasn't loaded (or failed): always has both
   // packages attached, unlike the bucket paths which have no versionless alias.
@@ -351,12 +352,11 @@
   })();
 
   // --- The page after the click ---------------------------------------------
-  // Reached only by a download that has already started. Nothing here needs to
-  // know which file it was: the page thanks you and shows three of the five
-  // poses, drawn on load the way HeroArt.qml draws one every time Home opens,
-  // so the trio is never the same twice.
+  // Show installation instructions only after a Mac download.
   var pack = document.getElementById("thanks-pack");
   if (pack) {
+    var guide = document.getElementById("mac-guide");
+    if (guide && window.location.search === "?mac") guide.hidden = false;
     var poses = ["cheer", "hi", "oops", "sit", "wave"];
     for (var i = poses.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
@@ -384,12 +384,10 @@
     // a thank you screen nobody arrives at is worse than saying nothing. Every
     // other destination is a type the browser saves, so the click has committed
     // the download and this page is free to become the next one.
-    // Nothing on the thank you page reads which file it was any more, so the
-    // query that used to carry it is gone with the line that showed it.
     var url = el.getAttribute("data-href");
     if (!url || url === GITHUB_RELEASES_URL) return;
     window.setTimeout(function () {
-      window.location.href = "thanks.html";
+      window.location.href = url === MAC_HREF ? "thanks.html?mac" : "thanks.html";
     }, 900);
   });
 
@@ -398,6 +396,7 @@
   var labels = document.querySelectorAll("#download-label, [data-download-label]");
   function detectPlatform() {
     var ua = navigator.userAgent || "";
+    if (/Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1)) return "macos";
     return /Linux/.test(ua) && !/Android/.test(ua) ? "linux" : "windows";
   }
 
@@ -415,12 +414,18 @@
   var packages = {};
   function render() {
     var linux = state.platform === "linux";
-    var target = linux ? state.pkg : "windows";
+    var target = linux ? state.pkg : state.platform;
     function url(key) {
+      if (key === "macos") return MAC_HREF;
       return key === "windows" ? WIN_HREF : packages[key] || GITHUB_RELEASES_URL;
     }
     buttons.forEach(function (button) { setHref(button, url(target)); });
-    var text = linux ? t("download.linux", { pkg: state.pkg }) : t("download.windows");
+    var text = linux ? t("download.linux", { pkg: state.pkg }) : t("download." + target);
+    if (target === "macos") {
+      text = text || "Download for macOS Preview";
+      var requirements = document.getElementById("mac-requirements");
+      if (requirements) requirements.hidden = false;
+    }
     if (text) labels.forEach(function (label) { label.textContent = text; });
   }
   if (i18n) i18n.onChange(render);
