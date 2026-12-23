@@ -27,22 +27,19 @@
     function showDemo(lang) {
       var locale = lang === "ru" ? "ru" : "en";
       var base = "assets/tour/demo-" + locale;
-      document.querySelectorAll(".feature-visual").forEach(function (link) {
-        var image = link.querySelector("img");
+      document.querySelectorAll(".feature-visual img").forEach(function (image) {
         var source = image.getAttribute("src").replace(/-(en|ru)\./, "-" + locale + ".");
-        link.href = source;
         if (image.getAttribute("src") !== source) image.src = source;
       });
       demo.poster = base + ".jpg";
       demo.src = base + ".mp4";
-      demo.querySelector("a").href = demo.src;
-      // Native controls remain available if the browser blocks autoplay.
       if (!reducedMotion.matches) demo.play().catch(function () {});
     }
     showDemo(i18n ? i18n.language() : "en");
     if (i18n) i18n.onChange(showDemo);
     reducedMotion.addEventListener("change", function () {
       if (reducedMotion.matches) demo.pause();
+      else demo.play().catch(function () {});
     });
   }
 
@@ -52,52 +49,6 @@
   var GITHUB_RELEASES_URL = "https://github.com/frontmany/CalliforniaDesktop/releases/latest";
   // NOTE: must match the bucket (or CDN domain) the release workflow uploads to.
   var META_URL = "https://callifornia-download.storage.yandexcloud.net/stable/latest.json";
-
-  // The two endpoints of this example live in the same tab.
-  (function messageDemo() {
-    var scene = document.querySelector(".seal");
-    if (!scene || !window.crypto || !window.crypto.subtle) return;
-    var form = scene.querySelector("form");
-    var input = form.querySelector("input");
-    var bubbles = scene.querySelectorAll(".seal-bubble");
-    var sample = scene.querySelector("code");
-    var version = 0;
-    var example = bubbles[0].textContent;
-    if (i18n) i18n.onChange(function () {
-      version++;
-      example = bubbles[0].textContent;
-      sample.textContent = "8a42 d91c";
-    });
-
-    form.addEventListener("submit", async function (event) {
-      event.preventDefault();
-      var request = ++version;
-      var message = input.value.trim() || example;
-      var subtle = window.crypto.subtle;
-      try {
-        var key = await subtle.generateKey({ name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
-        var params = { name: "AES-GCM", iv: window.crypto.getRandomValues(new Uint8Array(12)) };
-        var bytes = await subtle.encrypt(params, key, new TextEncoder().encode(message));
-        var result = await subtle.decrypt(params, key, bytes);
-        if (request !== version) return;
-        bubbles[0].textContent = message;
-        bubbles[1].textContent = new TextDecoder().decode(result);
-        var hex = Array.from(new Uint8Array(bytes, 0, 4), function (byte) {
-          return byte.toString(16).padStart(2, "0");
-        }).join("");
-        sample.textContent = hex.slice(0, 4) + " " + hex.slice(4);
-        input.value = "";
-        if (scene.getAnimations) {
-          scene.getAnimations({ subtree: true }).forEach(function (animation) {
-            if (animation.animationName) animation.currentTime = 0;
-          });
-        }
-      } catch (_) {
-        form.hidden = true;
-      }
-    });
-    form.hidden = false;
-  })();
 
   // --- Scroll reveal --------------------------------------------------------
   var revealed = document.querySelectorAll("[data-reveal]");
@@ -442,9 +393,9 @@
     }, 900);
   });
 
-  var button = document.getElementById("download-btn");
-  if (!button) return;
-  var label = document.getElementById("download-label");
+  var buttons = document.querySelectorAll("#download-btn, [data-download]");
+  if (!buttons.length) return;
+  var labels = document.querySelectorAll("#download-label, [data-download-label]");
   function detectPlatform() {
     var ua = navigator.userAgent || "";
     return /Linux/.test(ua) && !/Android/.test(ua) ? "linux" : "windows";
@@ -468,9 +419,9 @@
     function url(key) {
       return key === "windows" ? WIN_HREF : packages[key] || GITHUB_RELEASES_URL;
     }
-    setHref(button, url(target));
+    buttons.forEach(function (button) { setHref(button, url(target)); });
     var text = linux ? t("download.linux", { pkg: state.pkg }) : t("download.windows");
-    if (text && label) label.textContent = text;
+    if (text) labels.forEach(function (label) { label.textContent = text; });
   }
   if (i18n) i18n.onChange(render);
   render();

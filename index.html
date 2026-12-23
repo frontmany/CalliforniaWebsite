@@ -109,10 +109,9 @@
         <path fill="url(#fold)" d="M0 200Q262 226 509 457T1440 129V349Q1153 635 652 604T0 386Z"/>
         <path fill="url(#sunset)" d="M0 272C260 256 531 756 1087 400Q1330 243 1440 255V373Q1064 672 560 604T0 404Z"/>
       </svg>
-      <video class="preview" width="1100" height="694" controls muted loop playsinline
+      <video class="preview" width="1100" height="694" muted loop playsinline disablepictureinpicture disableremoteplayback
              preload="none" poster="assets/tour/demo-en.jpg" src="assets/tour/demo-en.mp4"
              data-i18n-aria-label="demo.alt" aria-label="A voice message, a reaction and a group call in Callifornia">
-        <a href="assets/tour/demo-en.mp4" data-i18n="demo.watch">Watch the Callifornia demo</a>
       </video>
     </div>
 
@@ -121,36 +120,33 @@
       <div class="tour">
         <article class="feature feature--appearance" data-reveal>
           <div class="feature-copy">
-            <img class="feature-mascot" src="assets/mascot-cheer.webp" width="560" height="543" alt="" loading="lazy" decoding="async" />
             <h3 data-i18n="appearance.title">Make Callifornia yours</h3>
             <p data-i18n="appearance.text">Choose a colour palette and a chat background. Follow your system theme or keep Callifornia light or dark.</p>
           </div>
-          <a class="feature-visual" href="assets/tour/appearance-en.png">
+          <div class="feature-visual">
             <img src="assets/tour/appearance-en.png" width="712" height="642" loading="lazy"
                  data-i18n-alt="appearance.alt" alt="Appearance settings with three dark palettes and two chat backgrounds" />
-          </a>
+          </div>
         </article>
         <article class="feature feature--saved" data-reveal>
           <div class="feature-copy">
-            <img class="feature-mascot" src="assets/mascot-wave.webp" width="660" height="700" alt="" loading="lazy" decoding="async" />
             <h3 data-i18n="saved.title">Keep your travel plans in Favourites</h3>
-            <p data-i18n="saved.text">Forward an address, save your boarding passes and write a packing list. Open Favourites to find everything in one place.</p>
+            <p data-i18n="saved.text">Forward an address, save your boarding passes and note what to try on your trip. Open Favourites to find everything in one place.</p>
           </div>
-          <a class="feature-visual" href="assets/tour/saved-en.png">
+          <div class="feature-visual">
             <img src="assets/tour/saved-en.png" width="712" height="642" loading="lazy"
-                 data-i18n-alt="saved.alt" alt="Favourites with a forwarded address, boarding passes and a packing list" />
-          </a>
+                 data-i18n-alt="saved.alt" alt="Favourites with a forwarded address, boarding passes and a note about local pastries" />
+          </div>
         </article>
         <article class="feature feature--search" data-reveal>
           <div class="feature-copy">
-            <img class="feature-mascot" src="assets/mascot-hi.webp" width="430" height="460" alt="" loading="lazy" decoding="async" />
             <h3 data-i18n="search.title">Find a message with one word</h3>
             <p data-i18n="search.text">Can’t remember where Anna sent the tickets? Search her chat for “tickets” and jump to the message.</p>
           </div>
-          <a class="feature-visual" href="assets/tour/search-en.png">
+          <div class="feature-visual">
             <img src="assets/tour/search-en.png" width="712" height="376" loading="lazy"
                  data-i18n-alt="search.alt" alt="Search results for tickets in a conversation with Anna" />
-          </a>
+          </div>
         </article>
       </div>
     </section>
@@ -161,39 +157,23 @@
         <p class="section-sub" data-i18n="seal.text">Only you and the people you’re talking to can read your messages or hear your calls. Callifornia receives encrypted data.</p>
       </div>
 
-      <div class="seal" data-reveal>
-        <div class="seal-scene">
-          <div class="seal-peer">
-            <p class="seal-bubble" dir="auto" data-i18n="seal.msg">See you at seven</p>
-            <img src="assets/mascot-wave.webp" alt="" width="660" height="700" loading="lazy" />
-            <span data-i18n="seal.you">You</span>
-          </div>
-          <div class="seal-path" aria-hidden="true">
-            <div class="seal-lock">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                <rect x="4" y="10" width="16" height="12" rx="4"/>
-                <path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/>
-              </svg>
-            </div>
-            <code>8a42 d91c</code>
-          </div>
-          <div class="seal-peer">
-            <p class="seal-bubble" dir="auto" data-i18n="seal.msg">See you at seven</p>
-            <img src="assets/mascot-cheer.webp" alt="" width="560" height="543" loading="lazy" />
-            <span data-i18n="seal.them">Your friend</span>
-          </div>
+      <div class="seal" data-reveal aria-hidden="true">
+        <div class="seal-peer">
+          <img src="assets/mascot-wave.webp" alt="" width="660" height="700" loading="lazy" />
         </div>
-        <form class="seal-form" hidden autocomplete="off">
-          <input type="text" maxlength="60" dir="auto" spellcheck="false"
-                 placeholder="Try your own message" aria-label="Try your own message"
-                 data-i18n-placeholder="seal.prompt" data-i18n-aria-label="seal.prompt" />
-          <button type="submit" aria-label="Play demo" data-i18n-aria-label="seal.play">
+        <div class="seal-field">
+          <span class="seal-message" data-i18n="seal.msg">See you at seven</span>
+          <code class="seal-bytes">8A 42 D9 1C<span> 73 EF B5</span></code>
+          <span class="seal-arrow">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M3 3.4a1 1 0 0 1 1.2-.15l17 7.8a1 1 0 0 1 0 1.9l-17 7.8a1 1 0 0 1-1.4-1.2L5 13l9-1-9-1-2.2-6.55A1 1 0 0 1 3 3.4Z"/>
             </svg>
-          </button>
-        </form>
-        <p class="seal-note" data-i18n="seal.note">This demo runs in your browser. Your message stays on this device.</p>
+          </span>
+        </div>
+        <div class="seal-peer">
+          <img src="assets/mascot-cheer.webp" alt="" width="560" height="543" loading="lazy" />
+          <span class="seal-received" data-i18n="seal.msg">See you at seven</span>
+        </div>
       </div>
     </section>
 
@@ -278,6 +258,17 @@
       </div>
     </section>
 
+    <section class="section container download-end" aria-labelledby="download-end-title">
+      <h2 class="section-title" id="download-end-title" data-i18n="download.end">Get Callifornia</h2>
+      <div class="cta-desktop">
+        <a data-download class="btn-primary" href="https://callifornia-download.storage.yandexcloud.net/stable/CalliforniaSetup.exe" rel="noopener" download>
+          <span data-download-label>Download for Windows</span>
+        </a>
+      </div>
+      <div class="cta-mobile">
+        <a class="btn-primary" href="download.html" data-i18n="download.desktop">Download for desktop</a>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">

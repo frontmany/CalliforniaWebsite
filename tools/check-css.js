@@ -54,7 +54,7 @@ if (depth > 0) problems.push(`не закрыто фигурных скобок:
 //    block takes its rules with it, and this is the cheapest way to notice.
 const REQUIRED = [
   ".preview {", ".btn-primary {",
-  ".seal {", ".seal-bubble {", ".seal-path {",
+  ".seal {", ".seal-field {", ".seal-arrow {",
   ".net {", ".net-node {", ".net-pulse {",
   ".burger {", ".burger-menu {",
   ".tour {", ".intro {", ".feature-visual {"

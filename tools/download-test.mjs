@@ -21,6 +21,7 @@ function element(attributes = {}) {
 for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android"]) {
   for (const offline of [true, false]) {
     const button = element({ href: windowsUrl });
+    const second = element({ href: windowsUrl });
     const storage = new Map([["callifornia-accepted", "2026-09-30"]]);
     const documentEvents = {};
     const page = {
@@ -36,6 +37,8 @@ for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android"]) {
         getElementById(id) { return page[id] ?? null; },
         querySelector() { return null; },
         querySelectorAll(selector) {
+          if (selector === "#download-btn, [data-download]") return [button, second];
+          if (selector === "#download-label, [data-download-label]") return [element(), element()];
           return [];
         },
         addEventListener(name, fn) { documentEvents[name] = fn; },
@@ -61,7 +64,8 @@ for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android"]) {
     assert.ok(!storage.has("callifornia-accepted"));
     assert.equal(button.getAttribute("href"), !platform.startsWith("Linux") || platform.includes("Android") ? windowsUrl
       : offline ? releasesUrl : platform.includes("Fedora") ? "https://example.com/app.rpm" : "https://example.com/app.deb");
-    documentEvents.click({ target: { closest: () => button },
+    assert.equal(second.getAttribute("href"), button.getAttribute("href"));
+    documentEvents.click({ target: { closest: () => second },
       preventDefault() { assert.fail("downloads must not require browser consent"); } });
     if (button.getAttribute("href") === releasesUrl) {
       assert.equal(timers.length, 0);
