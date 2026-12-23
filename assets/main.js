@@ -53,6 +53,52 @@
   // NOTE: must match the bucket (or CDN domain) the release workflow uploads to.
   var META_URL = "https://callifornia-download.storage.yandexcloud.net/stable/latest.json";
 
+  // The two endpoints of this example live in the same tab.
+  (function messageDemo() {
+    var scene = document.querySelector(".seal");
+    if (!scene || !window.crypto || !window.crypto.subtle) return;
+    var form = scene.querySelector("form");
+    var input = form.querySelector("input");
+    var bubbles = scene.querySelectorAll(".seal-bubble");
+    var sample = scene.querySelector("code");
+    var version = 0;
+    var example = bubbles[0].textContent;
+    if (i18n) i18n.onChange(function () {
+      version++;
+      example = bubbles[0].textContent;
+      sample.textContent = "8a42 d91c";
+    });
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      var request = ++version;
+      var message = input.value.trim() || example;
+      var subtle = window.crypto.subtle;
+      try {
+        var key = await subtle.generateKey({ name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+        var params = { name: "AES-GCM", iv: window.crypto.getRandomValues(new Uint8Array(12)) };
+        var bytes = await subtle.encrypt(params, key, new TextEncoder().encode(message));
+        var result = await subtle.decrypt(params, key, bytes);
+        if (request !== version) return;
+        bubbles[0].textContent = message;
+        bubbles[1].textContent = new TextDecoder().decode(result);
+        var hex = Array.from(new Uint8Array(bytes, 0, 4), function (byte) {
+          return byte.toString(16).padStart(2, "0");
+        }).join("");
+        sample.textContent = hex.slice(0, 4) + " " + hex.slice(4);
+        input.value = "";
+        if (scene.getAnimations) {
+          scene.getAnimations({ subtree: true }).forEach(function (animation) {
+            if (animation.animationName) animation.currentTime = 0;
+          });
+        }
+      } catch (_) {
+        form.hidden = true;
+      }
+    });
+    form.hidden = false;
+  })();
+
   // --- Scroll reveal --------------------------------------------------------
   var revealed = document.querySelectorAll("[data-reveal]");
   if ("IntersectionObserver" in window && revealed.length) {
