@@ -25,8 +25,15 @@
   if (demo) {
     var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     function showDemo(lang) {
-      var base = "assets/friends-" + (lang === "ru" ? "ru" : "en");
-      demo.poster = base + ".png";
+      var locale = lang === "ru" ? "ru" : "en";
+      var base = "assets/tour/demo-" + locale;
+      document.querySelectorAll(".feature-visual").forEach(function (link) {
+        var image = link.querySelector("img");
+        var source = image.getAttribute("src").replace(/-(en|ru)\./, "-" + locale + ".");
+        link.href = source;
+        if (image.getAttribute("src") !== source) image.src = source;
+      });
+      demo.poster = base + ".jpg";
       demo.src = base + ".mp4";
       demo.querySelector("a").href = demo.src;
       // Native controls remain available if the browser blocks autoplay.

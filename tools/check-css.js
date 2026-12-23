@@ -57,7 +57,7 @@ const REQUIRED = [
   ".seal {", ".seal-card {", ".seal-wire {",
   ".net {", ".net-node {", ".net-pulse {",
   ".burger {", ".burger-menu {",
-  ".mock {", ".intro {", ".feature-visual {"
+  ".tour {", ".intro {", ".feature-visual {"
 ];
 for (const sel of REQUIRED) {
   if (!css.includes(sel)) problems.push(`потеряно правило: ${sel}`);

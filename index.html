@@ -84,7 +84,7 @@
   <main id="top">
     <section class="intro">
       <h1>Callifornia</h1>
-      <p data-i18n="hero.lead">Private chats and video calls with end-to-end encryption.</p>
+      <p data-i18n="hero.lead">Private messages, group chats and video calls. All end-to-end encrypted.</p>
       <div class="cta-desktop">
           <a id="download-btn" class="btn-primary" href="https://callifornia-download.storage.yandexcloud.net/stable/CalliforniaSetup.exe" rel="noopener" download>
             <span id="download-label">Download for Windows</span></a>
@@ -110,155 +110,52 @@
         <path fill="url(#sunset)" d="M0 272C260 256 531 756 1087 400Q1330 243 1440 255V373Q1064 672 560 604T0 404Z"/>
       </svg>
       <video class="preview" width="1100" height="694" controls muted loop playsinline
-             preload="none" poster="assets/friends-en.png" src="assets/friends-en.mp4"
-             data-i18n-aria-label="demo.alt" aria-label="Finding a friend and pinning their profile in Callifornia">
-        <a href="assets/friends-en.mp4" data-i18n="demo.watch">Watch the Callifornia demo</a>
+             preload="none" poster="assets/tour/demo-en.jpg" src="assets/tour/demo-en.mp4"
+             data-i18n-aria-label="demo.alt" aria-label="A voice message, a reaction and a group video call in Callifornia">
+        <a href="assets/tour/demo-en.mp4" data-i18n="demo.watch">Watch the Callifornia demo</a>
       </video>
     </div>
 
-    <section id="features" class="section container">
-      <h2 class="section-title" data-i18n="features.title">Inside Callifornia</h2>
-      <div class="feature" data-reveal>
-        <div class="feature-copy">
-          <h3 data-i18n="f1.title">A meeting starts with a link</h3>
-          <p data-i18n="f1.text">Create a meeting and send its link to the group. Talk with audio or video, share your screen and send messages without leaving the call.</p>
-        </div>
-        <div class="feature-visual">
-          <!-- All three visuals share this frame. The bar carries the label the
-               eyebrow used to, so the caption sits on the picture rather than
-               floating above it. -->
-          <div class="mock" aria-hidden="true">
-            <div class="mock-bar">
-              <span class="mock-dots"></span>
-              <p class="mock-label" data-i18n="mock.join.eyebrow">Join a meeting</p>
-            </div>
-            <div class="mock-body">
-          <div class="join-mockup">
-            <p class="join-title" data-i18n="mock.join.title">Drop the link in here</p>
-            <div class="join-field">
-              <span class="join-glyph">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 13.4a4.5 4.5 0 0 0 6.7.5l2.6-2.6a4.5 4.5 0 0 0-6.4-6.4L12 6.4"/><path d="M13.4 10.6a4.5 4.5 0 0 0-6.7-.5l-2.6 2.6a4.5 4.5 0 0 0 6.4 6.4L12 17.6"/></svg>
-              </span>
-              <span class="join-value">callifornia.online/join/?id=k7m2xq9dfa#k=…</span>
-              <span class="join-go">
-                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
-              </span>
-            </div>
-            <p class="mock-hint" data-i18n="mock.join.hint">Paste the meeting link. Its key stays in the link itself</p>
+    <section id="features" class="section container" aria-labelledby="features-title">
+      <h2 class="section-title" id="features-title" data-i18n="features.title">From a message to a video call</h2>
+      <div class="tour">
+        <article class="feature feature--chat" data-reveal>
+          <div class="feature-copy">
+            <h3 data-i18n="chat.title">Reply with a voice note or a reaction</h3>
+            <p data-i18n="chat.text">Quote the message you’re answering, record a voice note or pick an emoji right beside the message.</p>
           </div>
-            </div>
+          <a class="feature-visual" href="assets/tour/chat-en.png">
+            <img src="assets/tour/chat-en.png" width="712" height="642" loading="lazy"
+                 data-i18n-alt="chat.alt" alt="A reply quoting Anna, a voice note and the quick reactions menu" />
+          </a>
+        </article>
+        <article class="feature feature--group" data-reveal>
+          <div class="feature-copy">
+            <h3 data-i18n="group.title">Get everyone in the same chat</h3>
+            <p data-i18n="group.text">Make plans together in a group. When it’s easier to talk, start a meeting right from the conversation.</p>
           </div>
-        </div>
+          <a class="feature-visual" href="assets/tour/group-en.png">
+            <img src="assets/tour/group-en.png" width="712" height="642" loading="lazy"
+                 data-i18n-alt="group.alt" alt="A group planning a picnic with the Start meeting button above the chat" />
+          </a>
+        </article>
+        <article class="feature feature--call" data-reveal>
+          <div class="feature-copy">
+            <h3 data-i18n="call.title">Keep the chat open while you talk</h3>
+            <p data-i18n="call.text">Send a link, share your screen or check a message while everyone stays in view.</p>
+          </div>
+          <a class="feature-visual" href="assets/tour/call-en.jpg">
+            <img src="assets/tour/call-en.jpg" width="1100" height="694" loading="lazy"
+                 data-i18n-alt="call.alt" alt="Four people on a video call with the meeting chat open alongside them" />
+          </a>
+        </article>
       </div>
-
-      <div class="feature" data-reveal>
-        <div class="feature-copy">
-          <h3 data-i18n="f2.title">A friend is one call away</h3>
-          <p data-i18n="f2.text">Add a friend by username and call from your conversation. Live status shows who is around, and your messages stay in the chat after you hang up.</p>
-        </div>
-        <div class="feature-visual">
-          <!-- A friend row as PeopleScreen.qml draws it: one initial on the
-               avatar, the presence dot riding it, and under the name a single
-               line holding the handle, the status and, when there is one, the
-               key notice. -->
-          <div class="mock" aria-hidden="true">
-            <div class="mock-bar">
-              <span class="mock-dots"></span>
-              <p class="mock-label" data-i18n="mock.people.label">People</p>
-            </div>
-            <div class="mock-body">
-          <div class="panel panel--people">
-            <div class="person-row">
-              <span class="avatar">A<span class="dot dot--online"></span></span>
-              <div class="person-grow">
-                <p class="person-name">Anna K.</p>
-                <p class="person-meta">
-                  <span class="handle">@anna</span>
-                  <span class="status status--online" data-i18n="mock.presence.online">Online</span>
-                </p>
-              </div>
-            </div>
-            <div class="person-row">
-              <span class="avatar">M<span class="dot dot--incall"></span></span>
-              <div class="person-grow">
-                <p class="person-name">Max R.</p>
-                <p class="person-meta">
-                  <span class="handle">@max</span>
-                  <span class="status status--incall" data-i18n="mock.presence.incall">In a call</span>
-                </p>
-              </div>
-            </div>
-            <div class="person-row person-row--offline">
-              <span class="avatar">D<span class="dot dot--offline"></span></span>
-              <div class="person-grow">
-                <p class="person-name">Dana L.</p>
-                <p class="person-meta">
-                  <span class="handle">@dana</span>
-                  <span class="status" data-i18n="mock.presence.offline">Offline</span>
-                </p>
-              </div>
-            </div>
-            <div class="person-row">
-              <span class="avatar">I<span class="dot dot--online"></span></span>
-              <div class="person-grow">
-                <p class="person-name">Ivan S.</p>
-                <p class="person-meta">
-                  <span class="handle">@ivan</span>
-                  <span class="status status--online" data-i18n="mock.presence.online">Online</span>
-                  <span class="key-chip">
-                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
-                    <span data-i18n="mock.presence.newkey">New key</span>
-                  </span>
-                </p>
-              </div>
-            </div>
-          </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="feature" data-reveal>
-        <div class="feature-copy">
-          <h3 data-i18n="f3.title">End-to-end encryption</h3>
-          <p data-i18n="f3.text">Messages, files, audio and video are encrypted on your computer. Only you and the people you talk to can open them, including in group meetings.</p>
-        </div>
-        <div class="feature-visual">
-          <!-- SafetyNumberDialog.qml's card: one number split in two halves by
-               a rule, thirty digits each in six groups of five. The half you
-               read aloud carries the accent bar and the accent label. -->
-          <div class="mock" aria-hidden="true">
-            <div class="mock-bar">
-              <span class="mock-dots"></span>
-              <!-- The bar carries the task rather than a screen name. This
-                   card had both, one under the other, which put two lines of
-                   uppercase mono on top of each other. -->
-              <p class="mock-label" data-i18n="mock.safety.eyebrow">Check it is really Anna</p>
-            </div>
-            <div class="mock-body">
-          <div class="safety-card">
-            <div class="safety-panel">
-              <div class="safety-half safety-half--ours">
-                <p class="safety-label" data-i18n="mock.safety.you">You read</p>
-                <p class="safety-digits">40219 87365 10248 66931 05772 34180</p>
-              </div>
-              <div class="safety-half">
-                <p class="safety-label" data-i18n="mock.safety.them">Anna reads</p>
-                <p class="safety-digits">75394 20618 49027 13865 90341 58226</p>
-              </div>
-            </div>
-            <p class="mock-hint" data-i18n="mock.safety.hint">Read your half out loud, they read theirs. If both match, nobody is in the middle</p>
-          </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
     </section>
 
     <section id="how" class="section container">
       <div class="section-head--center" data-reveal>
-        <h2 class="section-title" data-i18n="seal.title">Readable only at either end</h2>
+        <h2 class="section-title" data-i18n="seal.title">End-to-end encryption</h2>
+        <p class="section-sub" data-i18n="seal.text">Only you and the people you’re talking to can read your messages or hear your calls. Callifornia receives encrypted data.</p>
       </div>
 
       <div class="seal" data-reveal>
