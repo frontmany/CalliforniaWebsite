@@ -53,7 +53,7 @@ if (depth > 0) problems.push(`не закрыто фигурных скобок:
 // 3. Selectors this site would lose a whole component without. A swallowed
 //    block takes its rules with it, and this is the cheapest way to notice.
 const REQUIRED = [
-  ".preview {", ".messages {", ".btn-primary {",
+  ".preview {", ".btn-primary {",
   ".seal {", ".seal-card {", ".seal-wire {",
   ".net {", ".net-node {", ".net-pulse {",
   ".burger {", ".burger-menu {",

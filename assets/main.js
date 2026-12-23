@@ -21,6 +21,24 @@
     return i18n ? i18n.t(key, vars) : null;
   }
 
+  var demo = document.querySelector("video.preview");
+  if (demo) {
+    var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function showDemo(lang) {
+      var base = "assets/friends-" + (lang === "ru" ? "ru" : "en");
+      demo.poster = base + ".png";
+      demo.src = base + ".mp4";
+      demo.querySelector("a").href = demo.src;
+      // Native controls remain available if the browser blocks autoplay.
+      if (!reducedMotion.matches) demo.play().catch(function () {});
+    }
+    showDemo(i18n ? i18n.language() : "en");
+    if (i18n) i18n.onChange(showDemo);
+    reducedMotion.addEventListener("change", function () {
+      if (reducedMotion.matches) demo.pause();
+    });
+  }
+
   var WIN_HREF = "https://callifornia-download.storage.yandexcloud.net/stable/CalliforniaSetup.exe";
   // Fallback while latest.json hasn't loaded (or failed): always has both
   // packages attached, unlike the bucket paths which have no versionless alias.
