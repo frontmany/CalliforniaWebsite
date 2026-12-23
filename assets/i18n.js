@@ -45,7 +45,7 @@
     "page.index.title": "Callifornia, зашифрованные звонки, встречи и чаты",
     "page.index.desc":
       "Бесплатные звонки, встречи по ссылке и личные чаты для Windows и Linux. Сообщения, файлы, звук и видео шифруются на вашем компьютере.",
-    "hero.lead": "Личные сообщения, группы и видеозвонки со сквозным шифрованием.",
+    "hero.lead": "Ваши разговоры остаются между вами. Все чаты и звонки защищены сквозным шифрованием.",
     "demo.alt": "Голосовое сообщение, реакция и групповой звонок в Callifornia",
     "demo.watch": "Посмотреть видео о Callifornia",
 
@@ -109,13 +109,10 @@
       "Скачайте Callifornia для Windows или Linux.",
 
     // --- The page after the click ---
-    // "Апорт" is what you throw a stick and say, and "fetching" is what a dog
-    // does and what a browser is doing. The joke is the same one in both
-    // languages, which is rarer than it sounds.
     "page.thanks.title": "Callifornia загружается",
     "page.thanks.desc": "Загрузка началась. Что делать с файлом, когда он доедет.",
-    "thanks.title": "Апорт",
-    "thanks.note": "Спасибо. Хорошего вам звонка.",
+    "thanks.title": "Загрузка",
+    "thanks.note": "Хорошего вам звонка.",
     "thanks.back": "На главную",
 
     // --- Changelog ---

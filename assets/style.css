@@ -1052,17 +1052,18 @@ main { position: relative; z-index: 1; flex: 1; }
   color: var(--muted);
 }
 
-/* The only thing on the page to press, so it wears the colour this site gives
-   everything it means you to press, and sits where the retry line used to. */
 .thanks-back {
   display: inline-block;
-  margin-top: 16px;
+  margin-top: 11px;
+  padding: 5px 10px;
+  border-radius: 999px;
   font-size: 15px;
   font-weight: 500;
-  color: var(--accent-text);
+  color: var(--text);
   text-decoration: none;
+  transition: background-color 120ms;
 }
-.thanks-back:hover { text-decoration: underline; }
+.thanks-back:is(:hover, :active, :focus-visible) { background-color: var(--control-hover); }
 
 /* ---------- Footer ---------- */
 
