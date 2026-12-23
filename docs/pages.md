@@ -4,9 +4,8 @@
 
 На главной и на `download.html` одна кнопка с названием платформы. Для Linux
 выбирается пакет .deb, для Fedora, Red Hat и CentOS при наличии названия в
-User-Agent выбирается .rpm. Явный выбор пакета на `download.html` сохраняется
-в `callifornia-pkg`. Для остальных систем по умолчанию показан Windows.
-На странице загрузки доступны текстовые ссылки на остальные пакеты.
+User-Agent выбирается .rpm. Ранее сохранённый выбор в `callifornia-pkg`
+имеет приоритет для Linux. Для остальных систем по умолчанию показан Windows.
 
 Windows использует постоянный адрес
 `https://callifornia-download.storage.yandexcloud.net/stable/CalliforniaSetup.exe`.

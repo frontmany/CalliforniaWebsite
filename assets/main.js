@@ -380,13 +380,6 @@
     el.setAttribute("data-href", url);
     el.setAttribute("href", url);
   }
-  Array.prototype.forEach.call(
-    document.querySelectorAll("#download-btn, .menu-row[data-target]"),
-    function (el) {
-      var href = el.getAttribute("href");
-      if (href) setHref(el, href);
-    });
-
   document.addEventListener("click", function (event) {
     var el = event.target.closest && event.target.closest("[data-href]");
     if (!el) return;
@@ -406,10 +399,6 @@
   var button = document.getElementById("download-btn");
   if (!button) return;
   var label = document.getElementById("download-label");
-  var menuRows = document.querySelectorAll(".menu-row[data-target]");
-
-  // Most Linux user agents omit the distribution. Keep the package links
-  // on the download page for anyone who needs a different format.
   function detectPlatform() {
     var ua = navigator.userAgent || "";
     return /Linux/.test(ua) && !/Android/.test(ua) ? "linux" : "windows";
@@ -436,25 +425,8 @@
     setHref(button, url(target));
     var text = linux ? t("download.linux", { pkg: state.pkg }) : t("download.windows");
     if (text && label) label.textContent = text;
-    menuRows.forEach(function (row) {
-      var key = row.getAttribute("data-target");
-      row.classList.toggle("menu-row--on", key === target);
-      setHref(row, url(key));
-    });
   }
   if (i18n) i18n.onChange(render);
-  menuRows.forEach(function (row) {
-    row.addEventListener("click", function () {
-      var key = row.getAttribute("data-target");
-      state.platform = key === "windows" ? "windows" : "linux";
-      if (state.platform === "linux") {
-        state.pkg = key;
-        try { localStorage.setItem("callifornia-pkg", key); } catch (_e) {}
-      }
-      render();
-    });
-  });
-
   render();
 
   fetch(META_URL, { cache: "no-cache" })

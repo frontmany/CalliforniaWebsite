@@ -21,11 +21,6 @@ function element(attributes = {}) {
 for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android"]) {
   for (const offline of [true, false]) {
     const button = element({ href: windowsUrl });
-    const rows = [
-      element({ "data-target": "windows", href: windowsUrl }),
-      element({ "data-target": "deb", href: releasesUrl }),
-      element({ "data-target": "rpm", href: releasesUrl }),
-    ];
     const storage = new Map([["callifornia-accepted", "2026-09-30"]]);
     const documentEvents = {};
     const page = {
@@ -41,8 +36,6 @@ for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android"]) {
         getElementById(id) { return page[id] ?? null; },
         querySelector() { return null; },
         querySelectorAll(selector) {
-          if (selector === ".menu-row[data-target]") return rows;
-          if (selector === "#download-btn, .menu-row[data-target]") return [button, ...rows];
           return [];
         },
         addEventListener(name, fn) { documentEvents[name] = fn; },
@@ -68,11 +61,12 @@ for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android"]) {
     assert.ok(!storage.has("callifornia-accepted"));
     assert.equal(button.getAttribute("href"), !platform.startsWith("Linux") || platform.includes("Android") ? windowsUrl
       : offline ? releasesUrl : platform.includes("Fedora") ? "https://example.com/app.rpm" : "https://example.com/app.deb");
-    for (const row of rows) assert.ok(row.getAttribute("href"));
-    rows[2].events.click();
-    assert.equal(button.getAttribute("href"), offline ? releasesUrl : "https://example.com/app.rpm");
-    documentEvents.click({ target: { closest: () => rows[0] },
+    documentEvents.click({ target: { closest: () => button },
       preventDefault() { assert.fail("downloads must not require browser consent"); } });
+    if (button.getAttribute("href") === releasesUrl) {
+      assert.equal(timers.length, 0);
+      continue;
+    }
     assert.equal(timers.length, 1);
     timers[0]();
     assert.equal(context.window.location.href, "thanks.html");
