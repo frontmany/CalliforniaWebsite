@@ -596,7 +596,12 @@ main { position: relative; z-index: 1; flex: 1; }
 .section-head--center { text-align: center; }
 
 /* Screens captured from the desktop UI. */
-#features-title { margin-bottom: clamp(32px, 4vw, 56px); }
+/* Preserve the localized heading’s space, including wraps on narrow screens.
+   aria-labelledby still provides the section name. */
+#features-title {
+  visibility: hidden;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
 .tour {
   display: grid;
   gap: clamp(72px, 9vw, 120px);
