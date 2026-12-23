@@ -396,7 +396,12 @@
   var labels = document.querySelectorAll("#download-label, [data-download-label]");
   function detectPlatform() {
     var ua = navigator.userAgent || "";
-    if (/Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1)) return "macos";
+    var os = navigator.userAgentData && navigator.userAgentData.platform;
+    var mac = /^Mac/i.test(navigator.platform || "") || /Macintosh|Mac OS X/i.test(ua);
+    // iPad Safari can advertise a desktop Mac user agent.
+    if (os === "macOS" || (mac && !/iPhone|iPad|iPod|Android/i.test(ua) && !(navigator.maxTouchPoints > 1))) {
+      return "macos";
+    }
     return /Linux/.test(ua) && !/Android/.test(ua) ? "linux" : "windows";
   }
 

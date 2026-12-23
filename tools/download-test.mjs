@@ -19,7 +19,7 @@ function element(attributes = {}) {
   };
 }
 
-for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android", "Macintosh", "Macintosh iPad"]) {
+for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android", "Macintosh", "Macintosh iPad", "Mac OS X", "MacIntel", "macOS", "iPhone like Mac OS X"]) {
   for (const offline of [true, false]) {
     const button = element({ href: windowsUrl });
     const second = element({ href: windowsUrl });
@@ -33,7 +33,12 @@ for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android", "Ma
     const timers = [];
     const context = {
       window: { setTimeout(fn) { timers.push(fn); }, location: {} },
-      navigator: { userAgent: platform, maxTouchPoints: platform.includes("iPad") ? 5 : 0 },
+      navigator: {
+        userAgent: platform === "Macintosh iPad" ? "Macintosh" : platform,
+        platform: platform === "MacIntel" ? platform : "",
+        userAgentData: platform === "macOS" ? { platform } : undefined,
+        maxTouchPoints: platform.includes("iPad") ? 5 : 0,
+      },
       document: {
         getElementById(id) { return page[id] ?? null; },
         querySelector() { return null; },
@@ -63,8 +68,9 @@ for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android", "Ma
     await new Promise(resolve => setImmediate(resolve));
     assert.ok(metadataRequested, "initialization must reach the metadata request");
     assert.ok(!storage.has("callifornia-accepted"));
-    if (platform === "Macintosh") assert.equal(page["download-label"].textContent, "Download for macOS Preview");
-    assert.equal(button.getAttribute("href"), platform === "Macintosh" ? macUrl : !platform.startsWith("Linux") || platform.includes("Android") ? windowsUrl
+    const mac = ["Macintosh", "Mac OS X", "MacIntel", "macOS"].includes(platform);
+    if (mac) assert.equal(page["download-label"].textContent, "Download for macOS Preview");
+    assert.equal(button.getAttribute("href"), mac ? macUrl : !platform.startsWith("Linux") || platform.includes("Android") ? windowsUrl
       : offline ? releasesUrl : platform.includes("Fedora") ? "https://example.com/app.rpm" : "https://example.com/app.deb");
     assert.equal(second.getAttribute("href"), button.getAttribute("href"));
     documentEvents.click({ target: { closest: () => second },
@@ -75,7 +81,7 @@ for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android", "Ma
     }
     assert.equal(timers.length, 1);
     timers[0]();
-    assert.equal(context.window.location.href, platform === "Macintosh" ? "thanks.html?mac" : "thanks.html");
+    assert.equal(context.window.location.href, mac ? "thanks.html?mac" : "thanks.html");
   }
 }
-console.log("download: 12 platform/network scenarios passed");
+console.log("download: 20 platform/network scenarios passed");
