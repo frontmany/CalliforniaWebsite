@@ -3,13 +3,13 @@
 - Палитры Night и Paper, включая акцентные цвета кнопок и текста, взяты
   из `resources/qml/Theme.qml` в CalliforniaDesktop. У кнопок полностью скруглены края.
 - Видео и скриншоты в `assets/tour/` сняты в тестовом окне Qt с компонентами
-  `TitleStrip`, `PeopleScreen`, `ChatRail` и `MeetingScreen` из CalliforniaDesktop.
+  `TitleStrip`, `PeopleScreen`, `ChatRail`, `MeetingScreen`, `SettingsScreen` и `SavedChatPane` из CalliforniaDesktop.
   Используются тестовые сообщения, имитация курсора и кнопок окна macOS.
   В ролике участники подключаются по очереди с выключенными камерами.
   На плитках видны инициалы. Для скриншотов и аватаров использованы
   сгенерированные портреты. Реальные аккаунты и сервер для демо не нужны.
 - Для каждой локали нужны ролик `demo-*.mp4`, постер `demo-*.jpg` и три снимка
-  `chat-*.png`, `group-*.png`, `call-*.jpg`. Выбор языка синхронизирован в
+  `appearance-*.png`, `saved-*.png`, `search-*.png`. Выбор языка синхронизирован в
   `showDemo`. При включённом `prefers-reduced-motion` видео запускается вручную.
 - **Переключатель в шапке** это `components/SegmentedToggle.qml`, и он один, для языка.
   Тема не выбирается: её отвечает `prefers-color-scheme` в стилях, без переключателя,
