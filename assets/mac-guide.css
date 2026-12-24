@@ -15,9 +15,6 @@ html:has(#mac-guide:not([hidden])) { scrollbar-gutter: stable; }
   margin: 12px 0;
 }
 #mac-guide ol { overflow-anchor: none; list-style: none; padding: 0; max-width: 520px; margin: 20px auto; }
-/* Only the outer track expands. The artwork and copy keep their final size. */
-#mac-guide li { display: grid; grid-template-rows: 1fr; min-width: 0; }
-.m-reveal { min-height: 0; min-width: 0; overflow: clip; }
 #mac-guide .m-step {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -97,28 +94,27 @@ html:has(#mac-guide:not([hidden])) { scrollbar-gutter: stable; }
   .m-scene { min-height: 206px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #mac-guide li:not(:first-child) {
-    animation: mac-unfold 780ms cubic-bezier(.36, 0, .14, 1) backwards;
+  /* Reserve the final layout so opening the guide never moves earlier steps. */
+  #mac-guide li { --delay: 0ms; }
+  #mac-guide li:nth-child(2) { --delay: 55ms; }
+  #mac-guide li:nth-child(3) { --delay: 110ms; }
+  #mac-guide li:nth-child(4) { --delay: 165ms; }
+  #mac-guide li:nth-child(5) { --delay: 220ms; }
+  #mac-guide li:nth-child(6) { --delay: 275ms; }
+  #mac-guide li:nth-child(7) { --delay: 330ms; }
+  .m-reveal {
+    animation: mac-unfold 580ms cubic-bezier(.22, 1, .36, 1) var(--delay) backwards;
   }
-  #mac-guide li:not(:first-child) .m-scene,
-  #mac-guide li:not(:first-child) h2 {
-    animation: mac-arrive 680ms cubic-bezier(.2, .75, .2, 1) 240ms backwards;
-  }
-  #mac-guide li:not(:first-child) .m-scene {
-    animation-delay: 315ms;
-    --enter-scale: .975;
-  }
-  #mac-guide li:not(:first-child) .m-scene :is(.m-drag, .m-pointer, .m-choice) {
-    animation-delay: 720ms;
-    animation-fill-mode: backwards;
+  .m-reveal .m-scene {
+    animation: mac-arrive 540ms cubic-bezier(.22, 1, .36, 1) calc(var(--delay) + 60ms) backwards;
   }
   @keyframes mac-unfold {
-    from { grid-template-rows: 0fr; }
-    to { grid-template-rows: 1fr; }
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
   }
   @keyframes mac-arrive {
-    from { opacity: 0; transform: translateY(12px) scale(var(--enter-scale, 1)); }
-    to { opacity: 1; transform: none; }
+    from { clip-path: inset(0 0 75% round 22px); transform: scale(.98); }
+    to { clip-path: inset(0 round 22px); transform: none; }
   }
   .m-drag { animation: mac-transfer 3.6s ease-in-out infinite; }
   .m-choice .m-pointer, .m-launch .m-pointer { animation: mac-point 3s ease-in-out infinite; }
@@ -141,7 +137,6 @@ html:has(#mac-guide:not([hidden])) { scrollbar-gutter: stable; }
   }
 }
 
-#mac-guide li[hidden] { display: none; }
 #mac-guide footer { font-size: 14px; margin-top: 20px; }
 @media (max-width: 720px) {
   #mac-guide .m-step { padding: 12px 0; }
