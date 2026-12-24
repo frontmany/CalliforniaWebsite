@@ -9,18 +9,6 @@
   function reveal() {
     const step = steps[index++];
     step.hidden = false;
-    if (step.animate && !reduced.matches) {
-      const easing = "cubic-bezier(.22, 1, .36, 1)";
-      step.animate([
-        {height: "0px", paddingBlock: "0px", opacity: 0, overflow: "hidden"},
-        {height: step.offsetHeight + "px", opacity: 1, overflow: "hidden"}
-      ], {duration: 650, easing});
-      Array.from(step.children).forEach((part, i) => {
-        part.animate([{opacity: 0, transform: "translateY(14px)"},
-          {opacity: 1, transform: "translateY(0)"}],
-          {duration: 480, delay: 150 + i * 90, easing, fill: "backwards"});
-      });
-    }
     schedule();
   }
 
