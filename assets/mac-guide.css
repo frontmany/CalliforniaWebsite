@@ -98,20 +98,22 @@ html:has(#mac-guide:not([hidden])) { scrollbar-gutter: stable; }
   #mac-guide li + li {
     display: grid;
     grid-template-rows: 1fr;
-    --delay: 1s;
-    animation: mac-unfold 720ms cubic-bezier(.36, 0, .14, 1) var(--delay) backwards;
+    --duration: 520ms;
+    --order: 0;
+    --delay: calc(var(--duration) * var(--order));
+    animation: mac-unfold var(--duration) cubic-bezier(.36, 0, .14, 1) var(--delay) backwards;
   }
-  #mac-guide li:nth-child(3) { --delay: 1.12s; }
-  #mac-guide li:nth-child(4) { --delay: 1.24s; }
-  #mac-guide li:nth-child(5) { --delay: 1.36s; }
-  #mac-guide li:nth-child(6) { --delay: 1.48s; }
-  #mac-guide li:nth-child(7) { --delay: 1.6s; }
+  #mac-guide li:nth-child(3) { --order: 1; }
+  #mac-guide li:nth-child(4) { --order: 2; }
+  #mac-guide li:nth-child(5) { --order: 3; }
+  #mac-guide li:nth-child(6) { --order: 4; }
+  #mac-guide li:nth-child(7) { --order: 5; }
   #mac-guide li + li .m-reveal { min-height: 0; min-width: 0; overflow: clip; }
   #mac-guide li + li .m-step {
-    animation: mac-arrive 560ms cubic-bezier(.22, 1, .36, 1) calc(var(--delay) + 180ms) backwards;
+    animation: mac-arrive 420ms cubic-bezier(.22, 1, .36, 1) calc(var(--delay) + 100ms) backwards;
   }
   #mac-guide li + li :is(.m-launch .m-pointer, .m-choice, .m-choice .m-pointer) {
-    animation-delay: calc(var(--delay) + 640ms);
+    animation-delay: calc(var(--delay) + var(--duration));
     animation-fill-mode: backwards;
   }
   @keyframes mac-unfold {
