@@ -97,43 +97,35 @@ console.log("download: 20 platform/network scenarios passed");
 
 const html = await readFile(new URL("../thanks.html", import.meta.url), "utf8");
 const guideScript = await readFile(new URL("../assets/mac-guide.js", import.meta.url), "utf8");
-const pages = Array.from(html.matchAll(/<li data-screen="(\w+)"( hidden)?>([\s\S]*?)<\/li>/g),
-  ([,screen,hidden,body]) => ({
-    dataset: {screen}, hidden: !!hidden, body,
-    querySelector: () => ({focus() {}}),
-  }));
-const back = {hidden: true};
-let click;
-const list = {children: pages, getBoundingClientRect: () => ({height: 300, top: 0})};
-const guide = {
-  querySelector: selector => selector === "ol" ? list : back,
-  addEventListener: (_, fn) => { click = fn; },
-};
-vm.runInNewContext(guideScript, {
-  document: {getElementById: () => guide},
-  window: {matchMedia: () => ({matches: true})},
-});
-for (const path of [
-  "install launch ready", "install launch keys ready",
-  "install launch warning settings confirm ready",
-  "install launch warning settings confirm keys ready",
-]) {
-  const route = path.split(" ");
-  function check(index) {
-    const visible = pages.filter(p => !p.hidden);
-    assert.deepEqual(visible.map(p => p.dataset.screen), [route[index]]);
-    assert.equal(back.hidden, index === 0);
-    return visible[0];
+for (const reduced of [false, true]) {
+  const steps = Array.from(html.matchAll(/<li data-screen="(\w+)"( hidden)?>/g),
+    ([, name, hidden]) => ({ name, hidden: !!hidden, animate() {}, children: [] }));
+  assert.equal(steps.length, 7);
+  const timers = new Map();
+  const document = {
+    hidden: false,
+    getElementById: () => ({ querySelectorAll: () => steps }),
+    addEventListener(_, fn) { this.schedule = fn; },
+  };
+  vm.runInNewContext(guideScript, {
+    document, window: {matchMedia: () => ({matches: reduced, addEventListener() {}})},
+    setTimeout(fn) { timers.set(fn, fn); return fn; },
+    clearTimeout(id) { timers.delete(id); },
+  });
+  const visible = () => steps.filter(step => !step.hidden);
+  if (!reduced) {
+    assert.equal(visible().length, 1);
+    document.hidden = true;
+    document.schedule();
+    assert.equal(timers.size, 0);
+    document.hidden = false;
+    document.schedule();
+    for (let i = 2; i <= steps.length; i++) {
+      timers.values().next().value();
+      assert.deepEqual(visible(), steps.slice(0, i));
+    }
   }
-  for (let i = 1; i < route.length; i++) {
-    const next = route[i];
-    assert.ok(check(i - 1).body.includes('data-next="' + next + '"'));
-    click({target: {closest: () => ({dataset: {next}})}});
-  }
-  for (let i = route.length - 1; i > 0; i--) {
-    check(i);
-    click({target: {closest: () => back}});
-  }
-  check(0);
+  assert.equal(visible().length, 7);
+  assert.equal(timers.size, 0);
 }
-console.log("macOS guide: 4 paths and back navigation passed");
+console.log("macOS guide: sequential reveal, hidden tab and reduced motion passed");
