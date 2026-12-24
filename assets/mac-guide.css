@@ -94,27 +94,33 @@ html:has(#mac-guide:not([hidden])) { scrollbar-gutter: stable; }
   .m-scene { min-height: 206px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* Reserve the final layout so opening the guide never moves earlier steps. */
-  #mac-guide li { --delay: 0ms; }
-  #mac-guide li:nth-child(2) { --delay: 55ms; }
-  #mac-guide li:nth-child(3) { --delay: 110ms; }
-  #mac-guide li:nth-child(4) { --delay: 165ms; }
-  #mac-guide li:nth-child(5) { --delay: 220ms; }
-  #mac-guide li:nth-child(6) { --delay: 275ms; }
-  #mac-guide li:nth-child(7) { --delay: 330ms; }
-  .m-reveal {
-    animation: mac-unfold 580ms cubic-bezier(.22, 1, .36, 1) var(--delay) backwards;
+  /* Keep the first card still while the following rows grow below it. */
+  #mac-guide li + li {
+    display: grid;
+    grid-template-rows: 1fr;
+    --delay: 1s;
+    animation: mac-unfold 720ms cubic-bezier(.36, 0, .14, 1) var(--delay) backwards;
   }
-  .m-reveal .m-scene {
-    animation: mac-arrive 540ms cubic-bezier(.22, 1, .36, 1) calc(var(--delay) + 60ms) backwards;
+  #mac-guide li:nth-child(3) { --delay: 1.12s; }
+  #mac-guide li:nth-child(4) { --delay: 1.24s; }
+  #mac-guide li:nth-child(5) { --delay: 1.36s; }
+  #mac-guide li:nth-child(6) { --delay: 1.48s; }
+  #mac-guide li:nth-child(7) { --delay: 1.6s; }
+  #mac-guide li + li .m-reveal { min-height: 0; min-width: 0; overflow: clip; }
+  #mac-guide li + li .m-step {
+    animation: mac-arrive 560ms cubic-bezier(.22, 1, .36, 1) calc(var(--delay) + 180ms) backwards;
+  }
+  #mac-guide li + li :is(.m-launch .m-pointer, .m-choice, .m-choice .m-pointer) {
+    animation-delay: calc(var(--delay) + 640ms);
+    animation-fill-mode: backwards;
   }
   @keyframes mac-unfold {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: none; }
+    from { grid-template-rows: 0fr; }
+    to { grid-template-rows: 1fr; }
   }
   @keyframes mac-arrive {
-    from { clip-path: inset(0 0 75% round 22px); transform: scale(.98); }
-    to { clip-path: inset(0 round 22px); transform: none; }
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
   }
   .m-drag { animation: mac-transfer 3.6s ease-in-out infinite; }
   .m-choice .m-pointer, .m-launch .m-pointer { animation: mac-point 3s ease-in-out infinite; }
