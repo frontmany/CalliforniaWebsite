@@ -97,6 +97,6 @@ console.log("download: 20 platform/network scenarios passed");
 
 const html = await readFile(new URL("../thanks.html", import.meta.url), "utf8");
 const steps = Array.from(html.matchAll(/<li data-screen="(\w+)">/g), match => match[1]);
-assert.deepEqual(steps, ["install", "launch", "warning", "settings", "confirm", "keys", "ready"]);
+assert.deepEqual(steps, ["install", "launch", "warning", "settings", "confirm", "keys"]);
 assert.doesNotMatch(html, /mac-guide\.js/);
-console.log("macOS guide: all seven steps available immediately");
+console.log("macOS guide: six steps ending with keychain access");

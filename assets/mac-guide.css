@@ -107,7 +107,6 @@ html:has(#mac-guide:not([hidden])) { scrollbar-gutter: stable; }
   #mac-guide li:nth-child(4) { --order: 2; }
   #mac-guide li:nth-child(5) { --order: 3; }
   #mac-guide li:nth-child(6) { --order: 4; }
-  #mac-guide li:nth-child(7) { --order: 5; }
   #mac-guide li + li .m-reveal { min-height: 0; min-width: 0; overflow: clip; }
   #mac-guide li + li .m-step {
     animation: mac-arrive 420ms cubic-bezier(.22, 1, .36, 1) calc(var(--delay) + 100ms) backwards;

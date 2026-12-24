@@ -76,7 +76,6 @@
     "mac.once": "Разрешить один раз",
     "mac.title3": "Если Apple не удалось проверить Callifornia, нажмите «Готово» или «ОК»",
     "mac.title6": "Для доступа к связке ключей введите пароль в окне macOS",
-    "mac.ready": "Войдите в Callifornia",
     "mac.help": "Инструкция Apple",
     "download.windows": "Скачать для Windows",
     "download.linux": "Скачать для Linux (.{pkg})",
