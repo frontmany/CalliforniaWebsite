@@ -82,6 +82,15 @@ for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android", "Ma
     assert.equal(timers.length, 1);
     timers[0]();
     assert.equal(context.window.location.href, mac ? "thanks.html?mac" : "thanks.html");
+    const thanks = { hidden: false };
+    const guide = { hidden: true };
+    page["thanks-pack"] = { closest: () => thanks, querySelectorAll: () => [] };
+    page["mac-guide"] = guide;
+    context.URLSearchParams = URLSearchParams;
+    context.window.location.search = new URL(context.window.location.href, "https://example.com").search;
+    vm.runInNewContext(source, context);
+    assert.equal(guide.hidden, !mac);
+    assert.equal(thanks.hidden, mac);
   }
 }
 console.log("download: 20 platform/network scenarios passed");

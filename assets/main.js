@@ -356,7 +356,11 @@
   var pack = document.getElementById("thanks-pack");
   if (pack) {
     var guide = document.getElementById("mac-guide");
-    if (guide && window.location.search === "?mac") guide.hidden = false;
+    if (guide && new URLSearchParams(window.location.search).has("mac")) {
+      pack.closest(".thanks").hidden = true;
+      guide.hidden = false;
+      return;
+    }
     var poses = ["cheer", "hi", "oops", "sit", "wave"];
     for (var i = poses.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
@@ -430,6 +434,8 @@
       text = text || "Download for macOS Preview";
       var requirements = document.getElementById("mac-requirements");
       if (requirements) requirements.hidden = false;
+      var help = document.getElementById("mac-help");
+      if (help) help.hidden = false;
     }
     if (text) labels.forEach(function (label) { label.textContent = text; });
   }

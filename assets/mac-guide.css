@@ -1,0 +1,119 @@
+#mac-guide {
+  width: min(940px, 100% - 2 * var(--pad));
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 72px) 0;
+}
+.thanks[hidden], #mac-guide[hidden] { display: none; }
+#mac-guide header, #mac-guide footer { text-align: center; }
+#mac-guide header b, #mac-guide a { color: var(--accent-text); }
+#mac-guide h1 {
+  font-size: clamp(34px, 5vw, 56px);
+  letter-spacing: -.04em;
+  line-height: 1.08;
+  margin: 12px 0;
+}
+#mac-guide ol { list-style: none; padding: 0; margin: 32px 0; }
+#mac-guide li {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  padding: 28px 0;
+}
+#mac-guide li + li { border-top: 1px solid var(--border); }
+#mac-guide p { color: var(--muted); line-height: 1.55; margin: 8px 0; }
+.m-copy > b {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+.m-copy h2 { font-size: clamp(22px, 2.6vw, 29px); line-height: 1.15; margin: 14px 0; }
+#mac-guide .m-copy p + p { font-size: 14px; margin-top: 14px; }
+#mac-guide p[data-i18n="mac.stop"] { color: var(--text); font-weight: 500; }
+.m-scene {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 90% 115%, #fc8939 0, transparent 56%),
+              radial-gradient(ellipse at 10% -30%, #91bcfb, transparent 70%), #344474;
+  min-height: 232px;
+  padding: 18px 12px;
+  border-radius: 22px;
+  font: 13px/1.3 -apple-system, BlinkMacSystemFont, var(--font);
+  color: #24252b;
+  text-align: center;
+  overflow: hidden;
+  user-select: none;
+}
+.m-window, .m-alert {
+  width: min(100%, 340px);
+  background: rgba(253,253,255,.94);
+  box-shadow: 0 12px 25px #0f173c44, 0 1px 3px #0f173c44;
+  border-radius: 14px;
+}
+.m-bar { position: relative; font-weight: 600; padding: 11px 8px 11px 58px; text-align: left; }
+.m-bar i {
+  position: absolute;
+  left: 12px;
+  top: 15px;
+  width: 9px;
+  height: 9px;
+  background: #fa635c;
+  border-radius: 50%;
+  box-shadow: 14px 0 #f7bd4c, 28px 0 #48c65c;
+}
+.m-transfer, .m-launch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 0 24px;
+  background: #fff;
+  border-radius: 0 0 14px 14px;
+}
+.m-transfer > div, .m-launch { display: grid; justify-items: center; gap: 6px; }
+.m-transfer > div { width: 42%; }
+.m-transfer b { width: 12%; font-size: 25px; color: #9298a5; }
+.m-logo { display: block; object-fit: contain; }
+.m-drag { position: absolute; left: 2%; top: 16px; opacity: 0; }
+.m-pointer { position: absolute; width: 20px; bottom: -7px; right: 12%; filter: drop-shadow(0 1px 2px #14203950); }
+.m-launch .m-pointer { bottom: 40%; right: 42%; }
+.m-drag .m-pointer { right: 32%; }
+.m-launch strong { background: #1268cf; color: white; padding: 2px 6px; border-radius: 5px; }
+.m-alert { display: grid; justify-items: center; gap: 10px; padding: 17px; width: min(100%, 236px); border-radius: 20px; }
+.m-alert em { font: bold 26px/44px var(--font); width: 44px; border-radius: 50%; background: #ffc551; }
+.m-choice { position: relative; background: #116ad9; color: white; border-radius: 9px; padding: 7px 12px; font-weight: 500; }
+.m-alert .m-choice { width: 100%; }
+.m-security { padding: 10px 14px 18px; text-align: left; }
+.m-security > div { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px; background: #e5e8ef; border-radius: 10px; margin-top: 8px; }
+.m-security > div > span { flex: 1 1 94px; }
+.m-security .m-choice { margin-left: auto; }
+@media (max-width: 720px) {
+  #mac-guide li { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  #mac-guide ol { margin: 12px 0; }
+  .m-scene { min-height: 206px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .m-drag { animation: mac-transfer 3.6s ease-in-out infinite; }
+  .m-choice .m-pointer, .m-launch .m-pointer { animation: mac-point 3s ease-in-out infinite; }
+  .m-choice { animation: mac-press 3s ease-in-out infinite; }
+  @keyframes mac-transfer {
+    0%, 12%, 86%, 100% { opacity: 0; }
+    18%, 72% { opacity: .9; }
+    0%, 23% { transform: translate(0, 0); }
+    46% { transform: translate(64%, -18px); }
+    68%, 100% { transform: translate(128%, 0); }
+  }
+  @keyframes mac-point {
+    0%, 95%, 100% { opacity: 0; transform: translate(22px, 16px); }
+    32%, 76% { opacity: 1; transform: translate(0, 0); }
+    45%, 60% { transform: scale(.8); }
+  }
+  @keyframes mac-press {
+    0%, 36%, 60%, 100% { transform: scale(1); }
+    46% { transform: scale(.95); }
+  }
+}
