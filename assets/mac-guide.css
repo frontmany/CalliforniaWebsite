@@ -14,21 +14,26 @@ html:has(#mac-guide:not([hidden])) { scrollbar-gutter: stable; }
   line-height: 1.08;
   margin: 12px 0;
 }
-#mac-guide ol { overflow-anchor: none; list-style: none; padding: 0; margin: 32px 0; }
+#mac-guide ol { overflow-anchor: none; list-style: none; padding: 0; max-width: 520px; margin: 20px auto; }
 /* Only the outer track expands. The artwork and copy keep their final size. */
 #mac-guide li { display: grid; grid-template-rows: 1fr; min-width: 0; }
 .m-reveal { min-height: 0; min-width: 0; overflow: clip; }
 #mac-guide .m-step {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: clamp(24px, 5vw, 64px);
-  padding: 28px 0;
+  gap: 16px;
+  padding: 22px 0;
 }
 
-#mac-guide p { color: var(--muted); line-height: 1.55; margin: 8px 0; }
-.m-copy h2 { font-size: clamp(22px, 2.6vw, 29px); line-height: 1.15; margin: 0 0 14px; }
-#mac-guide .m-copy p + p { font-size: 14px; margin-top: 14px; }
+#mac-guide h2 {
+  margin: 0;
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 600;
+  line-height: 1.3;
+}
 .m-scene {
   display: grid;
   place-items: center;
@@ -87,7 +92,6 @@ html:has(#mac-guide:not([hidden])) { scrollbar-gutter: stable; }
 .m-security > div > span { flex: 1 1 94px; }
 .m-security .m-choice { margin-left: auto; }
 @media (max-width: 720px) {
-  #mac-guide .m-step { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   #mac-guide ol { margin: 12px 0; }
   .m-scene { min-height: 206px; }
 }
@@ -96,12 +100,11 @@ html:has(#mac-guide:not([hidden])) { scrollbar-gutter: stable; }
     animation: mac-unfold 780ms cubic-bezier(.36, 0, .14, 1) backwards;
   }
   #mac-guide li:not(:first-child) .m-scene,
-  #mac-guide li:not(:first-child) .m-copy > * {
+  #mac-guide li:not(:first-child) h2 {
     animation: mac-arrive 680ms cubic-bezier(.2, .75, .2, 1) 240ms backwards;
   }
-  #mac-guide li:not(:first-child) .m-copy p { animation-delay: 330ms; }
   #mac-guide li:not(:first-child) .m-scene {
-    animation-delay: 180ms;
+    animation-delay: 315ms;
     --enter-scale: .975;
   }
   #mac-guide li:not(:first-child) .m-scene :is(.m-drag, .m-pointer, .m-choice) {
@@ -138,10 +141,8 @@ html:has(#mac-guide:not([hidden])) { scrollbar-gutter: stable; }
 }
 
 #mac-guide li[hidden] { display: none; }
-#mac-guide .m-copy { min-width: 0; }
 #mac-guide footer { font-size: 14px; margin-top: 20px; }
 @media (max-width: 720px) {
-  #mac-guide .m-scene { grid-row: 1; }
   #mac-guide .m-step { padding: 12px 0; }
   #mac-guide h1 { font-size: 28px; }
 }
