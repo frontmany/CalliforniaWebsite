@@ -1635,9 +1635,8 @@ main { position: relative; z-index: 1; flex: 1; }
   }
   @keyframes tour-minimize {
     0%, 20%, 100% { transform: translate(2%, -51%) scale(.47); border-radius: 4.25cqw; }
-    40% { animation-timing-function: ease-in; }
     30%, 40% { transform: translate(3%, -13%) scale(.45); border-radius: 5cqw; }
-    47% { animation-timing-function: ease-out; transform: translate(27%, -14%) scale(.45); }
+    40% { animation-timing-function: cubic-bezier(.25, 0, .75, 1); }
     54%, 88% { transform: translate(52%, -13%) scale(.45); border-radius: 5cqw; }
   }
   @keyframes tour-grip {
