@@ -903,6 +903,8 @@ main { position: relative; z-index: 1; flex: 1; }
 }
 
 .faq-item {
+  --faq-inset: 14px;
+  padding: 4px 0;
   border-top: 1px solid var(--border);
 }
 .faq-item:last-child { border-bottom: 1px solid var(--border); }
@@ -914,8 +916,7 @@ main { position: relative; z-index: 1; flex: 1; }
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 20px 14px;
-  margin: 0 -14px;
+  padding: 16px var(--faq-inset);
   border-radius: var(--radius-md);
   font-size: 16px;
   font-weight: 500;
@@ -932,7 +933,7 @@ main { position: relative; z-index: 1; flex: 1; }
 .faq-item[open] .faq-chevron { transform: rotate(180deg); }
 
 .faq-answer {
-  padding: 0 0 24px;
+  padding: 4px var(--faq-inset) 20px;
   font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
@@ -1442,7 +1443,8 @@ main { position: relative; z-index: 1; flex: 1; }
      and quietly undid the first. */
   .seg--lang > button { width: 44px; height: 40px; }
   .toc ol { columns: 1; }
-  .faq-item summary { font-size: 15px; padding: 18px 12px; margin: 0 -12px; }
+  .faq-item { --faq-inset: 12px; }
+  .faq-item summary { font-size: 15px; padding-block: 14px; }
 
 
 }
