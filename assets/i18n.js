@@ -150,7 +150,7 @@
     "page.thanks.title": "Callifornia загружается",
     "page.thanks.desc": "Загрузка началась. Что делать с файлом, когда он доедет.",
     "thanks.title": "Загрузка",
-    "thanks.note": "Хорошего вам звонка.",
+    "thanks.note": "Добро пожаловать!",
     "thanks.back": "На главную",
 
     // --- Changelog ---

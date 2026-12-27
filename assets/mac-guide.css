@@ -1,11 +1,11 @@
-html:has(#mac-guide:not([hidden])) { scrollbar-gutter: stable; }
+html { scrollbar-gutter: stable; }
 #mac-guide {
   align-self: flex-start;
   width: min(940px, 100% - 2 * var(--pad));
   margin: 0 auto;
   padding: clamp(32px, 6vw, 72px) 0;
 }
-.thanks[hidden], #mac-guide[hidden] { display: none; }
+#mac-guide header p { color: var(--muted); line-height: 1.5; text-wrap: balance; }
 #mac-guide header, #mac-guide footer { text-align: center; }
 #mac-guide header b, #mac-guide a { color: var(--accent-text); }
 #mac-guide h1 {

@@ -352,15 +352,8 @@
   })();
 
   // --- The page after the click ---------------------------------------------
-  // Show installation instructions only after a Mac download.
   var pack = document.getElementById("thanks-pack");
   if (pack) {
-    var guide = document.getElementById("mac-guide");
-    if (guide && new URLSearchParams(window.location.search).has("mac")) {
-      pack.closest(".thanks").hidden = true;
-      guide.hidden = false;
-      return;
-    }
     var poses = ["cheer", "hi", "oops", "sit", "wave"];
     for (var i = poses.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
@@ -391,7 +384,7 @@
     var url = el.getAttribute("data-href");
     if (!url || url === GITHUB_RELEASES_URL) return;
     window.setTimeout(function () {
-      window.location.href = url === MAC_HREF ? "thanks.html?mac" : "thanks.html";
+      window.location.href = url === MAC_HREF ? "mac.html" : "thanks.html";
     }, 900);
   });
 
@@ -434,13 +427,6 @@
         hint.hidden = false;
       }
     });
-  if (state.platform === "mobile") {
-    buttons.forEach(function (button) { button.remove(); });
-    document.documentElement.classList.add("mobile-device");
-    document.querySelectorAll(".copy-desktop-link").forEach(enableDesktopLink);
-    return;
-  }
-  document.documentElement.classList.add("desktop-device");
   }
 
   var state = {
@@ -448,6 +434,13 @@
     pkg: null,
   };
   state.platform = detectPlatform();
+  if (state.platform === "mobile") {
+    buttons.forEach(function (button) { button.remove(); });
+    document.documentElement.classList.add("mobile-device");
+    document.querySelectorAll(".copy-desktop-link").forEach(enableDesktopLink);
+    return;
+  }
+  document.documentElement.classList.add("desktop-device");
   state.pkg = /Fedora|Red Hat|CentOS/i.test(navigator.userAgent) ? "rpm" : "deb";
   try {
     var savedPkg = localStorage.getItem("callifornia-pkg");
@@ -464,13 +457,7 @@
     }
     buttons.forEach(function (button) { setHref(button, url(target)); });
     var text = linux ? t("download.linux", { pkg: state.pkg }) : t("download." + target);
-    if (target === "macos") {
-      text = text || "Download for macOS Preview";
-      var requirements = document.getElementById("mac-requirements");
-      if (requirements) requirements.hidden = false;
-      var help = document.getElementById("mac-help");
-      if (help) help.hidden = false;
-    }
+    if (target === "macos") text = text || "Download for macOS Preview";
     if (text) labels.forEach(function (label) { label.textContent = text; });
   }
   if (i18n) i18n.onChange(render);

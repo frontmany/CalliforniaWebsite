@@ -6,7 +6,7 @@
 Клиент, который отсюда скачивают: [CalliforniaDesktop](https://github.com/frontmany/CalliforniaDesktop).
 
 ```
-index.html, download.html, changelog.html, privacy.html, terms.html, thanks.html
+index.html, download.html, changelog.html, privacy.html, terms.html, thanks.html, mac.html
 join/index.html     куда приходит ссылка на звонок
 assets/             стили, шрифты, картинки, main.js (загрузка), i18n.js (русский текст)
 tools/              changelog.mjs (история версий), check-css.js, download-test.mjs

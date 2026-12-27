@@ -109,21 +109,16 @@ for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android", "Ma
     }
     assert.equal(timers.length, 1);
     timers[0]();
-    assert.equal(context.window.location.href, mac ? "thanks.html?mac" : "thanks.html");
-    const thanks = { hidden: false };
-    const guide = { hidden: true };
-    page["thanks-pack"] = { closest: () => thanks, querySelectorAll: () => [] };
-    page["mac-guide"] = guide;
-    context.URLSearchParams = URLSearchParams;
-    context.window.location.search = new URL(context.window.location.href, "https://example.com").search;
-    vm.runInNewContext(source, context);
-    assert.equal(guide.hidden, !mac);
-    assert.equal(thanks.hidden, mac);
+    assert.equal(context.window.location.href, mac ? "mac.html" : "thanks.html");
   }
 }
 console.log("download: 20 platform/network scenarios passed");
 
-const html = await readFile(new URL("../thanks.html", import.meta.url), "utf8");
+const download = await readFile(new URL("../download.html", import.meta.url), "utf8");
+assert.doesNotMatch(download, /mac-requirements|mac-help|mac\.requirements/);
+const html = await readFile(new URL("../mac.html", import.meta.url), "utf8");
+assert.match(html, /<section id="mac-guide">/);
+assert.doesNotMatch(html, /thanks-pack/);
 const steps = Array.from(html.matchAll(/<li data-screen="(\w+)">/g), match => match[1]);
 assert.deepEqual(steps, ["install", "launch", "warning", "settings", "confirm", "keys"]);
 assert.doesNotMatch(html, /mac-guide\.js/);
