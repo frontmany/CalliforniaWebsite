@@ -12,6 +12,7 @@ function element(attributes = {}) {
     attributes: { ...attributes },
     events: {},
     classList: { toggle() {} },
+    remove() { this.removed = true; },
     getAttribute(name) { return this.attributes[name] ?? null; },
     setAttribute(name, value) { this.attributes[name] = value; },
     querySelector() { return null; },
@@ -23,6 +24,11 @@ for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android", "Ma
   for (const offline of [true, false]) {
     const button = element({ href: windowsUrl });
     const second = element({ href: windowsUrl });
+    const copy = element();
+    copy.firstElementChild = { hidden: false };
+    copy.lastElementChild = { hidden: true };
+    copy.parentElement = { nextElementSibling: { hidden: true } };
+    let copiedLink;
     const storage = new Map([["callifornia-accepted", "2026-09-30"]]);
     const documentEvents = {};
     const page = {
@@ -32,17 +38,23 @@ for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android", "Ma
     let metadataRequested = false;
     const timers = [];
     const context = {
-      window: { setTimeout(fn) { timers.push(fn); }, location: {} },
+      window: { clearTimeout() {}, setTimeout(fn) { timers.push(fn); }, location: {} },
       navigator: {
+        clipboard: { async writeText(link) {
+          if (offline) throw new Error("Clipboard unavailable");
+          copiedLink = link;
+        } },
         userAgent: platform === "Macintosh iPad" ? "Macintosh" : platform,
         platform: platform === "MacIntel" ? platform : "",
         userAgentData: platform === "macOS" ? { platform } : undefined,
         maxTouchPoints: platform.includes("iPad") ? 5 : 0,
       },
       document: {
+        documentElement: { classList: { add(name) { page.device = name; } } },
         getElementById(id) { return page[id] ?? null; },
         querySelector() { return null; },
         querySelectorAll(selector) {
+          if (selector === ".copy-desktop-link") return [copy];
           if (selector === "#download-btn, [data-download]") return [button, second];
           if (selector === "#download-label, [data-download-label]") return [page["download-label"], element()];
           return [];
@@ -66,11 +78,27 @@ for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android", "Ma
     };
     vm.runInNewContext(source, context);
     await new Promise(resolve => setImmediate(resolve));
+    if (/Android|iPad|iPhone/.test(platform)) {
+      assert.equal(page.device, "mobile-device");
+      assert.ok(button.removed && second.removed);
+      assert.equal(metadataRequested, false);
+      assert.equal(timers.length, 0);
+      await copy.events.click();
+      assert.equal(copiedLink, offline ? undefined : "https://callifornia.online/download.html");
+      assert.equal(copy.parentElement.nextElementSibling.hidden, !offline);
+      assert.equal(copy.lastElementChild.hidden, offline);
+      if (!offline) {
+        timers[0]();
+        assert.equal(copy.firstElementChild.hidden, false);
+      }
+      continue;
+    }
+    assert.equal(page.device, "desktop-device");
     assert.ok(metadataRequested, "initialization must reach the metadata request");
     assert.ok(!storage.has("callifornia-accepted"));
     const mac = ["Macintosh", "Mac OS X", "MacIntel", "macOS"].includes(platform);
     if (mac) assert.equal(page["download-label"].textContent, "Download for macOS Preview");
-    assert.equal(button.getAttribute("href"), mac ? macUrl : !platform.startsWith("Linux") || platform.includes("Android") ? windowsUrl
+    assert.equal(button.getAttribute("href"), mac ? macUrl : !platform.startsWith("Linux") ? windowsUrl
       : offline ? releasesUrl : platform.includes("Fedora") ? "https://example.com/app.rpm" : "https://example.com/app.deb");
     assert.equal(second.getAttribute("href"), button.getAttribute("href"));
     documentEvents.click({ target: { closest: () => second },

@@ -50,6 +50,10 @@
     "hero.lead": "Ваши разговоры остаются между вами. Все чаты и звонки защищены сквозным шифрованием.",
     "demo.alt": "Голосовое сообщение, реакция и групповой звонок в Callifornia",
 
+    "mobile.instructions": "Откройте ссылку на компьютере, чтобы установить Callifornia для Windows, Linux или macOS Preview.",
+    "mobile.copy": "Скопировать",
+    "mobile.copied": "Скопировано",
+    "mobile.manual": "Нажмите и удерживайте адрес, чтобы скопировать его.",
     "mobile.badge": "Для компьютеров",
     "mobile.text":
       "Скачать приложение можно для Windows, Linux и macOS Preview. Версии для iOS и Android находятся в разработке.",

@@ -401,12 +401,46 @@
   function detectPlatform() {
     var ua = navigator.userAgent || "";
     var os = navigator.userAgentData && navigator.userAgentData.platform;
-    var mac = /^Mac/i.test(navigator.platform || "") || /Macintosh|Mac OS X/i.test(ua);
-    // iPad Safari can advertise a desktop Mac user agent.
-    if (os === "macOS" || (mac && !/iPhone|iPad|iPod|Android/i.test(ua) && !(navigator.maxTouchPoints > 1))) {
-      return "macos";
-    }
-    return /Linux/.test(ua) && !/Android/.test(ua) ? "linux" : "windows";
+    var mac = /Macintosh|Mac OS X/i.test(ua) || (!/Windows|Linux/i.test(ua) && /^Mac/i.test(navigator.platform || ""));
+    // iPadOS can request a desktop site and report itself as macOS.
+    if (/iPad|iPhone|iPod|Android|Mobile|IEMobile|Opera Mini/i.test(ua)
+        || (navigator.userAgentData && navigator.userAgentData.mobile)
+        || /^(Android|iOS)$/i.test(os || "") || (mac && navigator.maxTouchPoints > 1)) return "mobile";
+    if (os === "macOS" || mac) return "macos";
+    return /Linux/.test(ua) ? "linux" : "windows";
+  }
+
+  function enableDesktopLink(button) {
+    var label = button.firstElementChild;
+    var copied = button.lastElementChild;
+    var hint = button.parentElement.nextElementSibling;
+    var reset;
+    button.hidden = false;
+    button.setAttribute("aria-live", "polite");
+    button.addEventListener("click", async function () {
+      try {
+        await navigator.clipboard.writeText("https://callifornia.online/download.html");
+        hint.hidden = true;
+        label.hidden = true;
+        copied.hidden = false;
+        window.clearTimeout(reset);
+        reset = window.setTimeout(function () {
+          label.hidden = false;
+          copied.hidden = true;
+        }, 2000);
+      } catch (_error) {
+        copied.hidden = true;
+        label.hidden = false;
+        hint.hidden = false;
+      }
+    });
+  if (state.platform === "mobile") {
+    buttons.forEach(function (button) { button.remove(); });
+    document.documentElement.classList.add("mobile-device");
+    document.querySelectorAll(".copy-desktop-link").forEach(enableDesktopLink);
+    return;
+  }
+  document.documentElement.classList.add("desktop-device");
   }
 
   var state = {

@@ -436,13 +436,52 @@ main { position: relative; z-index: 1; flex: 1; }
   .dl-mascot { width: 240px; }
 }
 
-@media (max-width: 720px) and (pointer: coarse) {
-  :is(.intro, .download-end) .cta-desktop { display: none; }
-  :is(.intro, .download-end) .cta-mobile { display: flex; }
+/* Keep installer links out of the first paint until platform detection. */
+.js:not(.desktop-device) :is(.cta-desktop, .dl-copy #download-btn) { display: none; }
+.mobile-device .cta-mobile { display: flex; }
+@media (pointer: coarse), (max-width: 720px) {
+  html:not(.js) :is(.cta-desktop, .dl-copy #download-btn) { display: none; }
+  html:not(.js) .cta-mobile { display: flex; }
 }
-
-/* Mobile fallback — no installer to offer, so hide the download UI
-   entirely and show a plain "coming soon" notice instead. */
+.desktop-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 100%;
+  color: var(--text);
+  font-size: 15px;
+}
+.desktop-link > span {
+  -webkit-user-select: all;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.copy-desktop-link {
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 24px;
+  font: 600 15px var(--font);
+  cursor: pointer;
+  background: var(--accent-btn);
+  color: white;
+}
+.copy-desktop-link:active { background: var(--accent-btn-hover); }
+@media (max-width: 720px) {
+  .mobile-device .dl-hero { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .mobile-device .dl-art { grid-row: 1; }
+  .mobile-device .dl-mascot { width: min(45vw, 24svh, 190px); }
+  .mobile-device .dl-copy { text-align: center; }
+  .mobile-device .dl-copy h1 { margin-bottom: 16px; font-size: clamp(32px, 9vw, 42px); }
+  .mobile-device .dl-copy .cta-mobile { align-items: center; margin-top: 0; gap: 18px; }
+  .mobile-device .mobile-text { text-wrap: balance; font-size: 16px; }
+  .mobile-device .desktop-link { flex-direction: column; gap: 16px; }
+  .mobile-device .download-layout { padding-block: 24px; }
+  .mobile-device .section { padding-block: 56px; }
+  .mobile-device .section + .section { padding-top: 0; }
+}
 .cta-mobile {
   display: none;
   flex-direction: column;

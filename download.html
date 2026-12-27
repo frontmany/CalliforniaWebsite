@@ -14,7 +14,7 @@
        assets/fonts.css. -->
   <link rel="preload" href="assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/fonts.css" />
-  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/style.css?v=first-launch" />
   <script>
     // The theme is the operating system's, decided in the stylesheet, so
     // nothing about it happens here. This one line marks the page as having
@@ -75,6 +75,17 @@
       <section class="dl-hero" aria-labelledby="dl-title">
         <div class="dl-copy">
           <h1 id="dl-title">Callifornia</h1>
+          <div class="cta-mobile">
+            <p class="mobile-text" data-i18n="mobile.instructions">Open this link on a computer to install Callifornia for Windows, Linux or macOS Preview.</p>
+            <div class="desktop-link">
+              <span>callifornia.online/download.html</span>
+              <button type="button" class="copy-desktop-link" hidden>
+                <span data-i18n="mobile.copy">Copy link</span>
+                <span data-i18n="mobile.copied" hidden>Copied</span>
+              </button>
+            </div>
+            <p class="mobile-text copy-hint" hidden data-i18n="mobile.manual">Press and hold the address to copy it.</p>
+          </div>
           <a id="download-btn" class="btn-primary" href="https://callifornia-download.storage.yandexcloud.net/stable/CalliforniaSetup.exe" rel="noopener" download>
             <span id="download-label">Download for Windows</span>
           </a>
@@ -103,7 +114,7 @@
     </div>
   </footer>
 
-  <script src="assets/i18n.js?v=060-guide"></script>
-  <script src="assets/main.js?v=060-guide"></script>
+  <script src="assets/i18n.js?v=mobile-wall"></script>
+  <script src="assets/main.js?v=first-launch"></script>
 </body>
 </html>
