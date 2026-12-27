@@ -24,7 +24,7 @@
        assets/fonts.css. -->
   <link rel="preload" href="assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/fonts.css" />
-  <link rel="stylesheet" href="assets/style.css?v=smooth-drag" />
+  <link rel="stylesheet" href="assets/style.css?v=first-launch" />
   <script>
     // The theme is the operating system's, decided in the stylesheet, so
     // nothing about it happens here. This one line marks the page as having
@@ -35,6 +35,7 @@
   </script>
 </head>
 <body>
+  <div class="backdrop backdrop--plain" aria-hidden="true"></div>
   <!-- A plain sticky bar. -->
   <header class="site-header">
     <div class="container header-row">
@@ -121,11 +122,11 @@
         <article class="feature feature--appearance" data-reveal>
           <div class="feature-copy">
             <h3 data-i18n="appearance.title">Make Callifornia yours</h3>
-            <p data-i18n="appearance.text">Choose a colour palette and a chat background. Follow your system theme or keep Callifornia light or dark.</p>
+            <p data-i18n="appearance.text">Choose a colour palette, an accent colour and a chat background. Follow your system theme or keep Callifornia light or dark.</p>
           </div>
           <div class="feature-visual">
-            <img src="assets/tour/appearance-en.png" width="712" height="642" loading="lazy"
-                 data-i18n-alt="appearance.alt" alt="Appearance settings with three dark palettes and two chat backgrounds" />
+            <img src="assets/tour/appearance-en.png?v=chat-wall" width="1344" height="1408" loading="lazy"
+                 data-i18n-alt="appearance.alt" alt="Appearance settings with three dark palettes, six accent colours and two chat backgrounds" />
           </div>
         </article>
         <article class="feature feature--friends" data-reveal>

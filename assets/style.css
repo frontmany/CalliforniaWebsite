@@ -26,10 +26,12 @@
   --seg-thumb-radius: 999px;
   --seg-thumb-border: var(--border);
   --header-bg: rgba(17, 26, 45, 0.72);
-  /* Peak opacity of ScreenBackdrop's two washes, and of its grain. */
-  --glow: 0.38;
-  --glow-2: 0.2;
-  --grain: 0.13;
+  --night-wall: radial-gradient(60vmax circle at 8% 4%, #4f86ff16, transparent),
+                radial-gradient(52vmax circle at 93% 100%, #f8802811, transparent),
+                linear-gradient(#0a1322, #13151c);
+  --wall: var(--night-wall);
+  --drawings: url("doodles-dark.svg");
+  --drawing-opacity: .065;
   --shadow-btn: rgba(195, 79, 22, 0.3);
   --shadow-btn-hover: rgba(195, 79, 22, 0.4);
   --shadow-panel: 0 18px 44px -28px rgba(0, 0, 0, 0.9);
@@ -65,8 +67,6 @@
     --accent-btn-hover: #9F3508;
     --accent-rgb: 180, 67, 12;
     --accent-soft: rgba(180, 67, 12, 0.12);
-    /* Follows --muted above, or the dot grain would be drawn in the grey that
-       token used to hold. */
     --muted-rgb: 98, 95, 88;
     --online: #2F9468;
     --incall: #7A52D9;
@@ -76,12 +76,11 @@
     --seg-thumb-radius: 999px;
     --seg-thumb-border: transparent;
     --header-bg: rgba(245, 244, 241, 0.78);
-    /* Light needs more alpha than the ratio between the two canvases suggests:
-       both washes are mostly off-screen, so what shows is the tail of a squared
-       falloff, and the app's own numbers are these. */
-    --glow: 0.26;
-    --glow-2: 0.12;
-    --grain: 0.14;
+    --wall: radial-gradient(60vmax circle at 8% 4%, #4f86ff18, transparent),
+            radial-gradient(52vmax circle at 93% 100%, #e8913f14, transparent),
+            linear-gradient(#eaf0fa, #f4eff4);
+    --drawings: url("doodles-light.svg");
+    --drawing-opacity: .055;
     --shadow-btn: rgba(180, 67, 12, 0.25);
     --shadow-btn-hover: rgba(180, 67, 12, 0.35);
     --shadow-panel: 0 18px 44px -30px rgba(26, 25, 23, 0.5);
@@ -149,62 +148,20 @@ summary:focus-visible {
   padding-inline: var(--pad);
 }
 
-/* ---------- Backdrop ----------
-   ScreenBackdrop.qml, ported: flat canvas, a wash of accent bleeding in from
-   above, a dimmer one from the bottom-right corner, and a faint dot grain over
-   both. Fixed rather than scrolled, so the page moves across the light the way
-   the app's content moves across it inside a window.
-
-   The washes carry the app's squared falloff (alpha ~ (1-r)^2) rather than a
-   two-stop ramp: a plain ramp is still a few percent opaque one pixel before
-   its edge, which on this canvas draws a visible rim around the disc. */
+/* The desktop chat drawings stay fixed behind the scrolling page. */
 .backdrop {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  overflow: hidden;
-  /* The grain. 22px cell and a 0.9px dot, same as DotGrid.qml. */
-  background-image: radial-gradient(circle at 1px 1px,
-                    rgba(var(--muted-rgb), var(--grain)) 0.9px, transparent 0);
-  background-size: 22px 22px;
+  background: var(--wall);
 }
-
-.backdrop::before,
-.backdrop::after {
+.backdrop:not(.backdrop--plain)::before {
   content: "";
   position: absolute;
-  border-radius: 50%;
-  background: radial-gradient(closest-side,
-    rgba(var(--accent-rgb), 1) 0%,
-    rgba(var(--accent-rgb), 0.81) 10%,
-    rgba(var(--accent-rgb), 0.64) 20%,
-    rgba(var(--accent-rgb), 0.49) 30%,
-    rgba(var(--accent-rgb), 0.36) 40%,
-    rgba(var(--accent-rgb), 0.25) 50%,
-    rgba(var(--accent-rgb), 0.16) 60%,
-    rgba(var(--accent-rgb), 0.09) 70%,
-    rgba(var(--accent-rgb), 0.04) 80%,
-    rgba(var(--accent-rgb), 0.01) 90%,
-    rgba(var(--accent-rgb), 0) 100%);
-}
-
-/* Mostly off the top edge, like the app's — what shows is the lower half. */
-.backdrop::before {
-  width: 1100px;
-  height: 1100px;
-  top: -620px;
-  left: 50%;
-  transform: translateX(-50%);
-  opacity: var(--glow);
-}
-
-.backdrop::after {
-  width: 760px;
-  height: 760px;
-  right: -260px;
-  bottom: -300px;
-  opacity: var(--glow-2);
+  inset: 0;
+  background: var(--drawings) 0 0 / 480px 480px repeat;
+  opacity: var(--drawing-opacity);
 }
 
 /* ---------- Header ---------- */
@@ -394,11 +351,12 @@ main { position: relative; z-index: 1; flex: 1; }
   width: min(100%, 980px);
   height: auto;
   margin: auto;
-  background: #111a2d;
+  background: #111a2d url("tour/demo-en.jpg") center / cover no-repeat;
   border: 1px solid var(--border);
   border-radius: clamp(10px, 2vw, 22px);
   box-shadow: 0 25px 65px -24px #170e1e66, 0 4px 14px #170e1e14;
 }
+:lang(ru).preview { background-image: url("tour/demo-ru.jpg"); }
 @media (max-width: 720px) {
   .ribbon { inset-block-start: -4%; height: 94%; }
 }
@@ -1538,18 +1496,28 @@ main { position: relative; z-index: 1; flex: 1; }
 }
 .feature--friends .tour-demo { display: grid; grid-template-columns: 35% 65%; }
 .tour-side, .tour-results, .tour-chat { font-size: 2.65cqw; }
-.tour-side { padding: 4cqw 1cqw 12cqw; background: #0e1728; }
+.tour-side { padding: 4cqw 1cqw 12cqw; background: #19263d; }
 .tour-side strong { display: block; margin: 0 2cqw 3cqw; font-size: 3.5cqw; }
 .tour-side div, .tour-field, .tour-person, .tour-head, .tour-input, .tour-call div {
   display: flex; align-items: center; gap: 1.7cqw;
 }
 .tour-side div { color: #a7b6ce; padding: 1.6cqw 2cqw; border-radius: 1.4cqw; }
 .tour-side .tour-active { background: #202e49; color: white; }
-.tour-results {
-  padding: 4cqw;
-  background: radial-gradient(#34415a88 .14cqw, transparent .16cqw) 0 0 / 4cqw 4cqw;
+.tour-results { padding: 4cqw; }
+.tour-results, .tour-chat, .tour-room {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(#0e192c, #19171c);
 }
-.tour-field { background: #1d2b45; padding: 1.4cqw 2cqw; border-radius: 6cqw; }
+.tour-results::before, .tour-chat::before, .tour-room::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("doodles-dark.svg") 0 0 / 52cqw 52cqw repeat;
+  opacity: .085;
+}
+.tour-field { background: #323a4c; padding: 1.4cqw 2cqw; border-radius: 6cqw; }
 .tour-field span { border-right: 1px solid #ffab76; padding-right: .4cqw; }
 .tour-person { margin-top: 4cqw; }
 .tour-person b, .tour-head b {
@@ -1560,17 +1528,19 @@ main { position: relative; z-index: 1; flex: 1; }
 .tour-send { display: grid; margin-left: auto; color: #a7b6ce; font-size: 2.45cqw; }
 .tour-send span { grid-area: 1 / 1; text-align: right; }
 .tour-send span:last-child { opacity: 0; }
-.tour-chat { height: 68cqw; background: linear-gradient(145deg,#21345d,#172238 60%,#362923); }
+.tour-chat { height: 68cqw; }
 .tour-head,.tour-input { padding: 2cqw 3cqw; background: #10192eca; }
 .tour-head svg,.tour-input svg { margin-left: auto; color: #adbad2; }
 .tour-chat > span { display: block; width: fit-content; padding: 1cqw 2cqw; margin: 2cqw 3cqw; border-radius: 3cqw; background: #26375a; }
 .tour-chat > span + span { margin-left: auto; background: linear-gradient(#a34826,#843c24); }
 .tour-input { position: absolute; inset: auto 0 0; color: #adbad2; }
 .tour-room {
-  position: absolute; inset: 0; background: #0e1625; opacity: 0;
+  position: absolute; inset: 0; opacity: 0;
 }
 .tour-peer, .tour-call {
-  background: #19243a;
+  background: rgba(17, 26, 45, .74);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   display: grid;
   place-items: center;
 }
@@ -1601,7 +1571,12 @@ main { position: relative; z-index: 1; flex: 1; }
   box-shadow: 0 2cqw 6cqw #060b1799;
 }
 .tour-call i { position: absolute; top: 3cqw; right: 3cqw; }
-.tour-call div { position: absolute; bottom: 3cqw; width: 100%; justify-content: center; }
+.tour-call div {
+  position: absolute; bottom: 3cqw; padding: 1cqw; border-radius: 3cqw;
+  background: rgba(17, 26, 45, .74);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
 .tour-call svg { width: 9cqw; height: 9cqw; padding: 2cqw; border-radius: 50%; background: #101827ce; }
 .tour-call div svg:last-child { background: #cb3651; }
 .tour-grab {
