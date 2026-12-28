@@ -31,8 +31,8 @@
         var source = image.getAttribute("src").replace(/-(en|ru)\./, "-" + locale + ".");
         if (image.getAttribute("src") !== source) image.src = source;
       });
-      demo.poster = base + ".jpg";
-      demo.src = base + ".mp4";
+      demo.poster = base + ".jpg?v=desktop-tour4";
+      demo.src = base + ".mp4?v=desktop-tour4";
       if (!reducedMotion.matches) demo.play().catch(function () {});
     }
     showDemo(i18n ? i18n.language() : "en");

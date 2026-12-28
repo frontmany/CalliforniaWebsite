@@ -24,7 +24,7 @@
        assets/fonts.css. -->
   <link rel="preload" href="assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/fonts.css" />
-  <link rel="stylesheet" href="assets/style.css?v=first-launch" />
+  <link rel="stylesheet" href="assets/style.css?v=beta-tour" />
   <script>
     // The theme is the operating system's, decided in the stylesheet, so
     // nothing about it happens here. This one line marks the page as having
@@ -111,7 +111,7 @@
         <path fill="url(#sunset)" d="M0 272C260 256 531 756 1087 400Q1330 243 1440 255V373Q1064 672 560 604T0 404Z"/>
       </svg>
       <video class="preview" width="1100" height="694" muted loop playsinline disablepictureinpicture disableremoteplayback
-             preload="none" poster="assets/tour/demo-en.jpg" src="assets/tour/demo-en.mp4"
+             preload="none" poster="assets/tour/demo-en.jpg?v=desktop-tour4" src="assets/tour/demo-en.mp4?v=desktop-tour4"
              data-i18n-aria-label="demo.alt" aria-label="A voice message, a reaction and a group call in Callifornia">
       </video>
     </div>
@@ -125,7 +125,7 @@
             <p data-i18n="appearance.text">Choose a colour palette, an accent colour and a chat background. Follow your system theme or keep Callifornia light or dark.</p>
           </div>
           <div class="feature-visual">
-            <img src="assets/tour/appearance-en.png?v=chat-wall" width="1344" height="1408" loading="lazy"
+            <img src="assets/tour/appearance-en.png?v=beta-tour" width="1344" height="1408" loading="lazy"
                  data-i18n-alt="appearance.alt" alt="Appearance settings with three dark palettes, six accent colours and two chat backgrounds" />
           </div>
         </article>
@@ -138,8 +138,10 @@
             <div class="tour-side">
               <strong data-i18n="friends.nav">Friends</strong>
               <div><svg viewBox="0 0 24 24"><path d="M13 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M1 21q0-7 8-7t8 7M17 4q6 4 0 8m2 3q4 1 4 6"/></svg><span data-i18n="friends.my">My friends</span></div>
-              <div><svg viewBox="0 0 24 24"><path d="M2 14l4-9h12l4 9v5H2zM2 14h6l2 2h4l2-2h6"/></svg><span data-i18n="friends.requests">Requests</span></div>
-              <div class="tour-active"><svg viewBox="0 0 24 24"><path d="M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 21v-2q0-5 8-5t8 5v2M19 6v6m-3-3h6"/></svg><span data-i18n="friends.add">Add friend</span></div>
+              <div><svg viewBox="0 0 24 24"><path d="M2 14l4-9h12l4 9v5H2zM2 14h6l2 2h4l2-2h6"/></svg><span data-i18n="friends.requests">Friendship requests</span></div>
+              <div class="tour-active"><svg viewBox="0 0 24 24"><path d="M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 21v-2q0-5 8-5t8 5v2M19 6v6m-3-3h6"/></svg><span data-i18n="friends.add">Add a friend</span></div>
+              <div><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="4"/><path d="M1 21v-2a6 6 0 0 1 12 0v2m1-18a4 4 0 0 1 0 8m5 3v7m-3.5-3.5h7"/></svg><span data-i18n="friends.group">Create group</span></div>
+              <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg><span data-i18n="friends.blocked">Blocked users</span></div>
             </div>
             <div class="tour-results">
               <div class="tour-field"><svg viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><span>anna_lee</span></div>
@@ -321,7 +323,7 @@
     </div>
   </footer>
 
-  <script src="assets/i18n.js?v=mobile-wall"></script>
-  <script src="assets/main.js?v=first-launch"></script>
+  <script src="assets/i18n.js?v=beta-tour"></script>
+  <script src="assets/main.js?v=desktop-tour4"></script>
 </body>
 </html>

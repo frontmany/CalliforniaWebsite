@@ -1533,14 +1533,14 @@ main { position: relative; z-index: 1; flex: 1; }
   width: 3cqw; height: 3cqw; fill: none; stroke: currentColor;
   stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
 }
-.feature--friends .tour-demo { display: grid; grid-template-columns: 35% 65%; }
+.feature--friends .tour-demo { display: grid; grid-template-columns: 37% 63%; }
 .tour-side, .tour-results, .tour-chat { font-size: 2.65cqw; }
-.tour-side { padding: 4cqw 1cqw 12cqw; background: #19263d; }
+.tour-side { padding: 4cqw 1cqw 6cqw; background: #19263d; }
 .tour-side strong { display: block; margin: 0 2cqw 3cqw; font-size: 3.5cqw; }
 .tour-side div, .tour-field, .tour-person, .tour-head, .tour-input, .tour-call div {
   display: flex; align-items: center; gap: 1.7cqw;
 }
-.tour-side div { color: #a7b6ce; padding: 1.6cqw 2cqw; border-radius: 1.4cqw; }
+.tour-side div { font-size: 2.45cqw; color: #a7b6ce; padding: 1.6cqw 2cqw; border-radius: 1.4cqw; }
 .tour-side .tour-active { background: #202e49; color: white; }
 .tour-results { padding: 4cqw; }
 .tour-results, .tour-chat, .tour-room {
@@ -1633,6 +1633,10 @@ main { position: relative; z-index: 1; flex: 1; }
   .revealed .tour-call > i, .revealed .tour-call > div { animation: tour-controls var(--tour-time) ease-in-out infinite; }
   .revealed .tour-call { animation: tour-minimize var(--tour-time) ease-in-out infinite; }
   .revealed .tour-grab { animation: tour-grip var(--tour-time) ease-in-out infinite; }
+  .revealed .tour-person { animation: tour-result 5s ease-out infinite; }
+  .revealed .tour-field span { overflow: hidden; white-space: nowrap; animation: tour-type 5s steps(8) infinite; }
+  @keyframes tour-type { 0%, 98%, 100% { max-width: 0; } 24%, 92% { max-width: 9ch; } }
+  @keyframes tour-result { 0%, 22%, 100% { opacity: 0; transform: translateY(1cqw); } 30%, 92% { opacity: 1; transform: none; } }
   .revealed .tour-send span:first-child { animation: tour-add 5s infinite; }
   .revealed .tour-send span:last-child { animation: tour-sent 5s infinite; }
   @keyframes tour-room {
