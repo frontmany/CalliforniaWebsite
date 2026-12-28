@@ -457,7 +457,7 @@
     }
     buttons.forEach(function (button) { setHref(button, url(target)); });
     var text = linux ? t("download.linux", { pkg: state.pkg }) : t("download." + target);
-    if (target === "macos") text = text || "Download for macOS Preview";
+    if (target === "macos") text = text || "Download for macOS Beta";
     if (text) labels.forEach(function (label) { label.textContent = text; });
   }
   if (i18n) i18n.onChange(render);

@@ -97,7 +97,7 @@ for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android", "Ma
     assert.ok(metadataRequested, "initialization must reach the metadata request");
     assert.ok(!storage.has("callifornia-accepted"));
     const mac = ["Macintosh", "Mac OS X", "MacIntel", "macOS"].includes(platform);
-    if (mac) assert.equal(page["download-label"].textContent, "Download for macOS Preview");
+    if (mac) assert.equal(page["download-label"].textContent, "Download for macOS Beta");
     assert.equal(button.getAttribute("href"), mac ? macUrl : !platform.startsWith("Linux") ? windowsUrl
       : offline ? releasesUrl : platform.includes("Fedora") ? "https://example.com/app.rpm" : "https://example.com/app.deb");
     assert.equal(second.getAttribute("href"), button.getAttribute("href"));
