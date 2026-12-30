@@ -1,18 +1,18 @@
-/* System theme follows the desktop Night and Paper palettes. */
+/* System theme follows the desktop Graphite and Paper palettes. */
 :root {
-  --canvas: #111A2D;
-  --surface: #172238;
-  --elevated: #1F2C47;
-  --border: #2A3A5A;
-  --text: #EEF2FA;
-  --muted: #98A6C3;
+  --canvas: #23211E;
+  --surface: #2C2926;
+  --elevated: #36332E;
+  --border: #433F39;
+  --text: #F6F3EE;
+  --muted: #ADA69C;
   --accent: #C34F16;
   --accent-text: #FFAA73;
   --accent-btn: #C34F16;
   --accent-btn-hover: #AD3F0D;
   --accent-rgb: 195, 79, 22;
   --accent-soft: rgba(195, 79, 22, 0.2);
-  --muted-rgb: 152, 166, 195;
+  --muted-rgb: 173, 166, 156;
   /* Presence, straight from Theme.qml. Green is online, violet is in a call,
      and offline is simply the muted colour, as the app draws it. */
   --online: #3FB27F;
@@ -25,11 +25,11 @@
   --seg-inset: 3px;
   --seg-thumb-radius: 999px;
   --seg-thumb-border: var(--border);
-  --header-bg: rgba(17, 26, 45, 0.72);
-  --night-wall: radial-gradient(60vmax circle at 8% 4%, #4f86ff16, transparent),
-                radial-gradient(52vmax circle at 93% 100%, #f8802811, transparent),
-                linear-gradient(#0a1322, #13151c);
-  --wall: var(--night-wall);
+  --header-bg: rgba(35, 33, 30, 0.72);
+  --graphite-wall: radial-gradient(60vmax circle at 8% 4%, #e8913f11, transparent),
+                radial-gradient(52vmax circle at 93% 100%, #3d86f713, transparent),
+                linear-gradient(#181614, #19161a);
+  --wall: var(--graphite-wall);
   --drawings: url("doodles-dark.svg");
   --drawing-opacity: .065;
   --shadow-btn: rgba(195, 79, 22, 0.3);
@@ -351,7 +351,7 @@ main { position: relative; z-index: 1; flex: 1; }
   width: min(100%, 980px);
   height: auto;
   margin: auto;
-  background: #111a2d url("tour/demo-en.jpg") center / cover no-repeat;
+  background: #23211E url("tour/demo-en.jpg") center / cover no-repeat;
   border: 1px solid var(--border);
   border-radius: clamp(10px, 2vw, 22px);
   box-shadow: 0 25px 65px -24px #170e1e66, 0 4px 14px #170e1e14;
@@ -1521,13 +1521,13 @@ main { position: relative; z-index: 1; flex: 1; }
   align-items: center;
   gap: 12px;
 }
-/* Desktop previews use the Night palette in both site themes. */
+/* Desktop previews use the Graphite palette in both site themes. */
 .tour-demo {
   container-type: inline-size;
   position: relative;
   overflow: hidden;
-  background: #101a2d;
-  color: #f5f7ff;
+  background: #23211e;
+  color: #f6f3ee;
 }
 .tour-demo svg {
   width: 3cqw; height: 3cqw; fill: none; stroke: currentColor;
@@ -1535,18 +1535,18 @@ main { position: relative; z-index: 1; flex: 1; }
 }
 .feature--friends .tour-demo { display: grid; grid-template-columns: 37% 63%; }
 .tour-side, .tour-results, .tour-chat { font-size: 2.65cqw; }
-.tour-side { padding: 4cqw 1cqw 6cqw; background: #19263d; }
+.tour-side { padding: 4cqw 1cqw 6cqw; background: #2d2a27; }
 .tour-side strong { display: block; margin: 0 2cqw 3cqw; font-size: 3.5cqw; }
 .tour-side div, .tour-field, .tour-person, .tour-head, .tour-input, .tour-call div {
   display: flex; align-items: center; gap: 1.7cqw;
 }
-.tour-side div { font-size: 2.45cqw; color: #a7b6ce; padding: 1.6cqw 2cqw; border-radius: 1.4cqw; }
-.tour-side .tour-active { background: #202e49; color: white; }
+.tour-side div { font-size: 2.45cqw; color: #ada69c; padding: 1.6cqw 2cqw; border-radius: 1.4cqw; }
+.tour-side .tour-active { background: #36332e; color: white; }
 .tour-results { padding: 4cqw; }
 .tour-results, .tour-chat, .tour-room {
   position: relative;
   isolation: isolate;
-  background: linear-gradient(#0e192c, #19171c);
+  background: var(--graphite-wall);
 }
 .tour-results::before, .tour-chat::before, .tour-room::before {
   content: "";
@@ -1556,28 +1556,28 @@ main { position: relative; z-index: 1; flex: 1; }
   background: url("doodles-dark.svg") 0 0 / 52cqw 52cqw repeat;
   opacity: .085;
 }
-.tour-field { background: #323a4c; padding: 1.4cqw 2cqw; border-radius: 6cqw; }
+.tour-field { background: #433f39; padding: 1.4cqw 2cqw; border-radius: 6cqw; }
 .tour-field span { border-right: 1px solid #ffab76; padding-right: .4cqw; }
 .tour-person { margin-top: 4cqw; }
 .tour-person b, .tour-head b {
   display: grid; place-items: center; width: 7cqw; height: 7cqw; border-radius: 50%;
   background: linear-gradient(145deg,#603d56 55%,#78455f 55%); font-size: 3cqw;
 }
-.tour-person small { display: block; color: #a7b6ce; }
-.tour-send { display: grid; margin-left: auto; color: #a7b6ce; font-size: 2.45cqw; }
+.tour-person small { display: block; color: #ada69c; }
+.tour-send { display: grid; margin-left: auto; color: #ada69c; font-size: 2.45cqw; }
 .tour-send span { grid-area: 1 / 1; text-align: right; }
 .tour-send span:last-child { opacity: 0; }
 .tour-chat { height: 68cqw; }
-.tour-head,.tour-input { padding: 2cqw 3cqw; background: #10192eca; }
-.tour-head svg,.tour-input svg { margin-left: auto; color: #adbad2; }
-.tour-chat > span { display: block; width: fit-content; padding: 1cqw 2cqw; margin: 2cqw 3cqw; border-radius: 3cqw; background: #26375a; }
-.tour-chat > span + span { margin-left: auto; background: linear-gradient(#a34826,#843c24); }
-.tour-input { position: absolute; inset: auto 0 0; color: #adbad2; }
+.tour-head,.tour-input { padding: 2cqw 3cqw; background: #23211eca; }
+.tour-head svg,.tour-input svg { margin-left: auto; color: #ada69c; }
+.tour-chat > span { display: block; width: fit-content; padding: 1cqw 2cqw; margin: 2cqw 3cqw; border-radius: 3cqw; background: #3a3631; }
+.tour-chat > span + span { margin-left: auto; background: linear-gradient(#91451f,#803c23); }
+.tour-input { position: absolute; inset: auto 0 0; color: #ada69c; }
 .tour-room {
   position: absolute; inset: 0; opacity: 0;
 }
 .tour-peer, .tour-call {
-  background: rgba(17, 26, 45, .74);
+  background: rgba(35, 33, 30, .74);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   display: grid;
@@ -1598,7 +1598,7 @@ main { position: relative; z-index: 1; flex: 1; }
 }
 .tour-peer small, .tour-call small {
   position: absolute; left: 1.4cqw; bottom: 1.4cqw; color: white; font-size: 2.4cqw;
-  background: #0c1425b8; border-radius: 1.2cqw; padding: .3cqw 1.2cqw;
+  background: #181614b8; border-radius: 1.2cqw; padding: .3cqw 1.2cqw;
 }
 .tour-call small {
   left: 3cqw; bottom: 3cqw; font-size: 5.1cqw; padding: .65cqw 2.55cqw;
@@ -1607,16 +1607,22 @@ main { position: relative; z-index: 1; flex: 1; }
 .tour-call {
   position: absolute; inset: 0; transform-origin: bottom left;
   transform: translate(3%, -13%) scale(.45); border-radius: 5cqw;
-  box-shadow: 0 2cqw 6cqw #060b1799;
+  box-shadow: 0 2cqw 6cqw #100e0c99;
 }
 .tour-call i { position: absolute; top: 3cqw; right: 3cqw; }
 .tour-call div {
   position: absolute; bottom: 3cqw; padding: 1cqw; border-radius: 3cqw;
-  background: rgba(17, 26, 45, .74);
+  background: rgba(35, 33, 30, .74);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
-.tour-call svg { width: 9cqw; height: 9cqw; padding: 2cqw; border-radius: 50%; background: #101827ce; }
+.tour-call svg { width: 9cqw; height: 9cqw; padding: 2cqw; border-radius: 50%; background: #23211ece; }
+.tour-call .tour-pointer {
+  position: absolute; top: 50%; left: 50%; pointer-events: none;
+  padding: 0; width: 7cqw; height: 8cqw; background: none;
+  fill: #111; stroke: white; stroke-width: 1.6; stroke-linejoin: round;
+  opacity: 0; transform-origin: top left;
+}
 .tour-call div svg:last-child { background: #cb3651; }
 .tour-grab {
   position: absolute; inset: 0; z-index: 1; display: grid; place-items: center;
@@ -1650,6 +1656,21 @@ main { position: relative; z-index: 1; flex: 1; }
   @keyframes tour-controls {
     0%, 25%, 93%, 100% { opacity: 0; }
     31%, 88% { opacity: 1; }
+  }
+  .revealed .tour-call .tour-pointer { animation: tour-aim var(--tour-time) ease-in-out infinite; }
+  .revealed .tour-call i > svg:first-child { animation: tour-press var(--tour-time) ease-in-out infinite; }
+  @keyframes tour-aim {
+    0%, 73% { opacity: 0; transform: translate(-34cqw, 26cqw); }
+    76% { opacity: 1; transform: translate(-30cqw, 22cqw); }
+    84%, 86% { opacity: 1; transform: none; }
+    87% { opacity: 1; transform: scale(.82); }
+    88% { opacity: 1; transform: none; }
+    90%, 100% { opacity: 0; transform: none; }
+  }
+  @keyframes tour-press {
+    0%, 82%, 91%, 100% { background-color: #23211ece; transform: none; }
+    84%, 86%, 88% { background-color: #ffffff26; transform: none; }
+    87% { background-color: #ffffff50; transform: scale(.87); }
   }
   @keyframes tour-minimize {
     0%, 20%, 100% { transform: translate(2%, -51%) scale(.47); border-radius: 4.25cqw; }
