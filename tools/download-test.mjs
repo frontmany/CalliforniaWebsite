@@ -94,7 +94,7 @@ for (const platform of ["Windows", "Linux", "Linux Fedora", "Linux Android", "Ma
       continue;
     }
     assert.equal(page.device, "desktop-device");
-    assert.ok(metadataRequested, "initialization must reach the metadata request");
+    assert.equal(metadataRequested, platform.startsWith("Linux"), "only Linux needs package metadata");
     assert.ok(!storage.has("callifornia-accepted"));
     const mac = ["Macintosh", "Mac OS X", "MacIntel", "macOS"].includes(platform);
     if (mac) assert.equal(page["download-label"].textContent, "Download for macOS Beta");

@@ -21,27 +21,81 @@
     return i18n ? i18n.t(key, vars) : null;
   }
 
-  var demo = document.querySelector("video.preview");
-  if (demo) {
+  // Looping media can leave and re-enter the viewport many times. Keep this
+  // separate from the one-shot reveal so the animations resume in place.
+  var activeMedia = new Map();
+  var viewport = "IntersectionObserver" in window && new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      var media = activeMedia.get(entry.target);
+      media.visible = entry.isIntersecting;
+      media.update(media.visible && !document.hidden);
+    });
+  });
+  function watchMedia(element, update) {
+    activeMedia.set(element, { visible: !viewport, update: update });
+    if (viewport) viewport.observe(element);
+    else update(!document.hidden);
+  }
+  document.addEventListener("visibilitychange", function () {
+    activeMedia.forEach(function (media) { media.update(media.visible && !document.hidden); });
+  });
+  document.querySelectorAll(".tour-demo, .seal, .wave").forEach(function (element) {
+    watchMedia(element, function (visible) {
+      element.classList.toggle("motion-paused", !visible);
+    });
+  });
+
+  (function preview() {
+    var demo = document.querySelector("video.preview");
+    if (!demo) return;
     var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var visible = false;
+    var source;
+
+    function syncPlayback() {
+      var current = demo.getAttribute("src");
+      if (!visible || reducedMotion.matches) {
+        // Keep the playhead on ordinary scrolls, and restore the localized
+        // poster instead of leaving a stale frame when preferences change.
+        if (current && (reducedMotion.matches || current !== source)) {
+          demo.removeAttribute("src");
+          demo.load();
+        } else if (!demo.paused) {
+          demo.pause();
+        }
+        return;
+      }
+      if (current !== source) {
+        demo.src = source;
+      } else if (demo.paused && demo.currentTime > 0 && demo.currentTime < demo.duration - .3) {
+        // WebKit can reset to zero on the first update after resuming.
+        // Let genuine loops through and avoid a seek on normal resumes.
+        var position = demo.currentTime;
+        demo.addEventListener("timeupdate", function () {
+          if (!demo.paused && demo.currentTime === 0 && current === source) demo.currentTime = position;
+        }, { once: true });
+      }
+      demo.play().catch(function () {}); // Autoplay may be disabled.
+    }
+
     function showDemo(lang) {
-      var locale = lang === "ru" ? "ru" : "en";
-      var base = "assets/tour/demo-" + locale;
-      document.querySelectorAll(".feature-visual img").forEach(function (image) {
-        var source = image.getAttribute("src").replace(/-(en|ru)\./, "-" + locale + ".");
-        if (image.getAttribute("src") !== source) image.src = source;
+      var suffix = "-" + (lang === "ru" ? "ru" : "en");
+      var imageSuffix = suffix + ".webp?v=graphite4";
+      document.querySelectorAll("[data-tour-image]").forEach(function (image) {
+        image.src = "assets/tour/" + image.dataset.tourImage + imageSuffix;
       });
-      demo.poster = base + ".jpg?v=graphite1";
-      demo.src = base + ".mp4?v=graphite1";
-      if (!reducedMotion.matches) demo.play().catch(function () {});
+      demo.poster = "assets/tour/demo" + imageSuffix;
+      source = "assets/tour/demo" + suffix + ".mp4?v=graphite2";
+      syncPlayback();
     }
     showDemo(i18n ? i18n.language() : "en");
     if (i18n) i18n.onChange(showDemo);
-    reducedMotion.addEventListener("change", function () {
-      if (reducedMotion.matches) demo.pause();
-      else demo.play().catch(function () {});
+    watchMedia(demo, function (inView) {
+      visible = inView;
+      syncPlayback();
     });
-  }
+    reducedMotion.addEventListener("change", syncPlayback);
+  })();
 
   var MAC_HREF = "https://callifornia-download.storage.yandexcloud.net/mac/preview/Callifornia-Preview.dmg";
   var WIN_HREF = "https://callifornia-download.storage.yandexcloud.net/stable/CalliforniaSetup.exe";
@@ -52,23 +106,36 @@
   var META_URL = "https://callifornia-download.storage.yandexcloud.net/stable/latest.json";
 
   // --- Scroll reveal --------------------------------------------------------
-  var revealed = document.querySelectorAll("[data-reveal]");
-  if ("IntersectionObserver" in window && revealed.length) {
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("revealed");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.1 }
-    );
-    revealed.forEach(function (el) { observer.observe(el); });
-  } else {
-    revealed.forEach(function (el) { el.classList.add("revealed"); });
-  }
+  (function revealSections() {
+    var sections = document.querySelectorAll("[data-reveal]");
+    if (!sections.length) return;
+    if (!("IntersectionObserver" in window)) {
+      sections.forEach(function (el) { el.classList.add("revealed"); });
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        entry.target.classList.add("revealed");
+      });
+    }, { rootMargin: "300px 0px" });
+
+    // Decode each section independently. A missing image must never hide
+    // its caption, and a slow one must not hold up the sections below.
+    sections.forEach(function (section) {
+      var images = section.querySelectorAll("img");
+      if (!images.length) {
+        observer.observe(section);
+        return;
+      }
+      var ready = Array.from(images, function (image) {
+        return image.decode && image.decode();
+      });
+      Promise.allSettled(ready).then(function () { observer.observe(section); });
+    });
+  })();
 
   // --- Footer year ----------------------------------------------------------
   var year = document.getElementById("year");
@@ -257,7 +324,7 @@
 
     var CYCLE = 13;          // seconds for wander, gather, hold, let go
     var pos = home.map(function (h) { return { x: h.x, y: h.y }; });
-    var running = true, last = 0;
+    var frameId, last = 0;
 
     // Not zero. The clock only runs while the block is on screen, and from a
     // standing start the arrow would not form until the sixth second, which is
@@ -282,7 +349,6 @@
     }
 
     function frame(now) {
-      if (!running) { last = now; requestAnimationFrame(frame); return; }
       var dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
       last = now;
       t += dt;
@@ -339,16 +405,16 @@
         pu.el.setAttribute("opacity", (Math.sin(k * Math.PI) * web).toFixed(3));
       }
 
-      requestAnimationFrame(frame);
+      frameId = requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
-
-    // Nothing to compute while it is off screen.
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        running = entries[0].isIntersecting;
-      }, { threshold: 0.05 }).observe(svg);
-    }
+    watchMedia(svg, function (visible) {
+      if (visible && frameId == null) frameId = requestAnimationFrame(frame);
+      if (!visible && frameId != null) {
+        cancelAnimationFrame(frameId);
+        frameId = null;
+        last = 0;
+      }
+    });
   })();
 
   // --- The page after the click ---------------------------------------------
@@ -463,6 +529,8 @@
   if (i18n) i18n.onChange(render);
   render();
 
+  // Only Linux packages have versioned URLs.
+  if (state.platform !== "linux") return;
   fetch(META_URL, { cache: "no-cache" })
     .then(function (res) {
       if (!res.ok) throw new Error("storage returned " + res.status);

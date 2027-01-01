@@ -6,7 +6,6 @@
   <title data-i18n="page.index.title">Callifornia, encrypted calls, meetings and chats</title>
   <meta name="description" data-i18n-content="page.index.desc" content="Free calls, meetings by link and private chats for Windows, Linux and macOS Beta. Messages, files, audio and video are encrypted on your computer." />
   <link rel="icon" href="assets/favicon.ico?v=orange-stealth" />
-  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg?v=orange-stealth" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=orange-stealth" />
 
   <!-- Link previews. Absolute URLs on purpose: a scraper reads these out of
@@ -23,8 +22,8 @@
        reads a page here, which privacy.html says does not happen. See
        assets/fonts.css. -->
   <link rel="preload" href="assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/fonts.css" />
-  <link rel="stylesheet" href="assets/style.css?v=graphite" />
+  <link rel="stylesheet" href="assets/fonts.css?v=variable1" />
+  <link rel="stylesheet" href="assets/style.css?v=graphite6" />
   <script>
     // The theme is the operating system's, decided in the stylesheet, so
     // nothing about it happens here. This one line marks the page as having
@@ -33,6 +32,8 @@
     // paint is worse than one that was there all along.
     document.documentElement.classList.add("js");
   </script>
+  <script defer src="assets/i18n.js?v=graphite3"></script>
+  <script defer src="assets/main.js?v=graphite6"></script>
 </head>
 <body>
   <div class="backdrop backdrop--plain" aria-hidden="true"></div>
@@ -111,7 +112,7 @@
         <path fill="url(#sunset)" d="M0 272C260 256 531 756 1087 400Q1330 243 1440 255V373Q1064 672 560 604T0 404Z"/>
       </svg>
       <video class="preview" width="1100" height="694" muted loop playsinline disablepictureinpicture disableremoteplayback
-             preload="none" poster="assets/tour/demo-en.jpg?v=graphite1" src="assets/tour/demo-en.mp4?v=graphite1"
+             preload="none"
              data-i18n-aria-label="demo.alt" aria-label="A voice message, a reaction and a group call in Callifornia">
       </video>
     </div>
@@ -125,8 +126,9 @@
             <p data-i18n="appearance.text">Choose a colour palette, an accent colour and a chat background. Follow your system theme or keep Callifornia light or dark.</p>
           </div>
           <div class="feature-visual">
-            <img src="assets/tour/appearance-en.png?v=graphite1" width="1344" height="1408" loading="lazy"
+            <img data-tour-image="appearance" width="1344" height="1408" decoding="async"
                  data-i18n-alt="appearance.alt" alt="Appearance settings with three dark palettes, six accent colours and two chat backgrounds" />
+            <noscript><img src="assets/tour/appearance-en.webp?v=graphite4" width="1344" height="1408" alt="Appearance settings in Callifornia" /></noscript>
           </div>
         </article>
         <article class="feature feature--friends" data-reveal>
@@ -164,16 +166,18 @@
               <div class="tour-input"><span data-i18n="pip.input">Write a message…</span><svg viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg></div>
             </div>
             <div class="tour-room">
+              <span class="tour-peer"><b>A</b><small data-i18n="friends.anna">Anna Lee</small></span>
               <span class="tour-peer"><b data-i18n="pip.maxInitial">M</b><small data-i18n="pip.max">Max</small></span>
               <span class="tour-peer"><b data-i18n="pip.sofiaInitial">S</b><small data-i18n="pip.sofia">Sofia</small></span>
               <span class="tour-peer"><b data-i18n="pip.youInitial">Y</b><small data-i18n="pip.you">You</small></span>
             </div>
-            <div class="tour-call">
-              <b>A</b>
-              <small data-i18n="friends.anna">Anna Lee</small>
-              <span class="tour-grab"><svg viewBox="0 0 24 24"><path d='M18 11.5V9a2 2 0 0 0-4 0v1.4'/><path d='M14 10V8a2 2 0 0 0-4 0v2'/><path d='M10 9.9V9a2 2 0 0 0-4 0v5'/><path d='M6 14a2 2 0 0 0-4 0'/><path d='M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8 2 2 0 1 1 4 0'/></svg></span>
-              <i><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg><svg class="tour-pointer" aria-hidden="true" viewBox="0 0 24 28"><path d="M2 2v22l6-6 4 8 4-2-4-8h9Z"/></svg></i>
-              <div><svg viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg><svg viewBox="0 0 24 24"><path d="M3 5h11q2 0 2 2v10q0 2-2 2H3q-2 0-2-2V7q0-2 2-2M16 10l6-4v12l-6-4"/></svg><svg viewBox="0 0 24 24"><path d="M2 15q10-10 20 0l-3 3-4-3v-2H9v2l-4 3z"/></svg></div>
+            <div class="tour-track">
+              <div class="tour-call">
+                <b>A</b>
+                <span class="tour-grab"><svg viewBox="0 0 24 24"><path d='M18 11.5V9a2 2 0 0 0-4 0v1.4'/><path d='M14 10V8a2 2 0 0 0-4 0v2'/><path d='M10 9.9V9a2 2 0 0 0-4 0v5'/><path d='M6 14a2 2 0 0 0-4 0'/><path d='M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8 2 2 0 1 1 4 0'/></svg></span>
+                <i><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg><svg class="tour-pointer" aria-hidden="true" viewBox="0 0 24 28"><path d="M2 2v22l6-6 4 8 4-2-4-8h9Z"/></svg></i>
+                <div><svg viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg><svg viewBox="0 0 24 24"><path d="M3 5h11q2 0 2 2v10q0 2-2 2H3q-2 0-2-2V7q0-2 2-2M16 10l6-4v12l-6-4"/></svg><svg viewBox="0 0 24 24"><path d="M2 15q10-10 20 0l-3 3-4-3v-2H9v2l-4 3z"/></svg></div>
+              </div>
             </div>
           </div>
         </article>
@@ -181,14 +185,14 @@
     </section>
 
     <section id="how" class="section container">
-      <div class="section-head--center" data-reveal>
+      <div class="section-head--center">
         <h2 class="section-title" data-i18n="seal.title">End-to-end encryption</h2>
         <p class="section-sub" data-i18n="seal.text">Only you and the people you’re talking to can read your messages or hear your calls. Callifornia receives encrypted data.</p>
       </div>
 
       <div class="seal" data-reveal aria-hidden="true">
         <div class="seal-peer">
-          <img src="assets/mascot-wave.webp" alt="" width="660" height="700" loading="lazy" />
+          <img src="assets/tour/mascot-wave.webp" alt="" width="358" height="380" fetchpriority="low" decoding="async" />
         </div>
         <div class="seal-field">
           <span class="seal-message" data-i18n="seal.msg">See you at seven</span>
@@ -200,17 +204,17 @@
           </span>
         </div>
         <div class="seal-peer">
-          <img src="assets/mascot-cheer.webp" alt="" width="560" height="543" loading="lazy" />
+          <img src="assets/tour/mascot-cheer.webp" alt="" width="392" height="380" fetchpriority="low" decoding="async" />
           <span class="seal-received" data-i18n="seal.msg">See you at seven</span>
         </div>
       </div>
     </section>
 
     <section id="faq" class="section container">
-      <div class="section-head--center" data-reveal>
+      <div class="section-head--center">
         <h2 class="section-title" data-i18n="faq.title">Questions, answered</h2>
       </div>
-      <div class="faq-list" data-reveal>
+      <div class="faq-list">
         <details class="faq-item">
           <summary>
             <span data-i18n="faq.free.q">Is Callifornia really free?</span>
@@ -323,7 +327,5 @@
     </div>
   </footer>
 
-  <script src="assets/i18n.js?v=graphite1"></script>
-  <script src="assets/main.js?v=graphite1"></script>
 </body>
 </html>

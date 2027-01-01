@@ -975,14 +975,15 @@
     return text === undefined ? key : format(text, vars);
   }
 
-  function apply() {
+  function apply(initial) {
     document.documentElement.setAttribute("lang", lang);
     var dict = DICTS[lang] || {};
     originals.forEach(function (item) {
       var translated = Object.prototype.hasOwnProperty.call(dict, item.key)
         ? dict[item.key]
         : item.value;   // no translation yet: the page keeps its English
-      item.target.set(item.el, translated);
+      // The initial English markup is already in place, including nested links.
+      if (!initial || translated !== item.value) item.target.set(item.el, translated);
     });
     // Both options are on screen at once and each is written in its own
     // language, so the control reads the same whichever side you are on and
@@ -1018,7 +1019,7 @@
   };
 
   captureOriginals();
-  apply();
+  apply(true);
 
   document.addEventListener("click", function (event) {
     var cell = event.target.closest && event.target.closest("[data-lang]");

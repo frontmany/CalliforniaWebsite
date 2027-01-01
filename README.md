@@ -9,7 +9,7 @@
 index.html, download.html, changelog.html, privacy.html, terms.html, thanks.html, mac.html
 join/index.html     куда приходит ссылка на звонок
 assets/             стили, шрифты, картинки, main.js (загрузка), i18n.js (русский текст)
-tools/              changelog.mjs (история версий), check-css.js, download-test.mjs
+tools/              changelog.mjs (история версий), check-css.js, download-test.mjs, media-test.mjs
 CNAME               домен для GitHub Pages, должен оставаться в git
 ```
 
@@ -26,12 +26,13 @@ CNAME               домен для GitHub Pages, должен остават�
 node tools/check-css.js
 node tools/changelog.mjs check
 node tools/download-test.mjs
+node tools/media-test.mjs
 ```
 
 ## Выкатка
 
 Каждый push в `main` публикует страницы (`CNAME`, `*.html`, `assets/`, `join/`) на GitHub
-Pages (`.github/workflows/deploy.yml`) после этих трёх проверок. Поэтому в `main` попадает
+Pages (`.github/workflows/deploy.yml`) после этих проверок. Поэтому в `main` попадает
 только то, что готово показать людям.
 
 ## Документация
